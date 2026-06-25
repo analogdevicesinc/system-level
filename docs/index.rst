@@ -166,6 +166,18 @@ System Level Documentation
    university/index
 
 .. toctree::
+   :caption: Design Tools
+   :maxdepth: 4
+   :glob:
+
+   design_tools/*/index
+
+.. toctree::
+   :caption: Devices
+   :maxdepth: 2
+   :glob:
+
+.. toctree::
    :caption: Contributing and Guidelines
    :maxdepth: 4
    :glob:
