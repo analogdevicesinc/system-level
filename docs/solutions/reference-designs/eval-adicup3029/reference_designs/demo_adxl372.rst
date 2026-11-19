@@ -12,8 +12,8 @@ The ADXL372 demo project uses the **EVAL-ADXL372-ARDZ** shield which has an ADXL
 
 The **EVAL-ADICUP3029** is designed for IOT (Internet of Things) applications in mind, and therefore comes with on board **Bluetooth 5.0** module. The ADuCM3029 is placed in "Plexi" mode, to optimize it's ultra low power consumption and can only be woken up from an external interrupt that comes from the ADXL372 impact sensor. At that point the ADuCM3029 is placed into full power mode to do the other application tasks necessary, before being placed back into "Plexi" mode.
 
-The data is sent via Bluetooth 5.0 link to an iOS smart device, where all the
-max impact data can be read.
+The max impact data is sent over the Bluetooth 5.0 link and can also be read
+over UART.
 
 Both boards and all components are used in their respective low power modes to
 optimize the solutions battery life.
@@ -29,7 +29,6 @@ The following is a list of items needed in order to replicate this demo.
    -  EVAL-ADXL372-ARDZ
    -  Mirco USB to USB cable
    -  PC or Laptop with a USB port
-   -  iOS Smart Phone/Tablet *(only needed for Bluetooth display)*
 
 -  Software
 
@@ -37,11 +36,9 @@ The following is a list of items needed in order to replicate this demo.
    -  CrossCore Embedded Studio (2.6.0 or higher)
    -  ADuCM302x DFP (2.0.0 or higher)
    -  ADICUP3029 BSP (1.0.0 or higher)
-   -  iOS IoTNode App *(optional)*
    -  Serial Terminal Program, Such as Putty or Tera Term
 
-      -  *(Required for running in release mode only and if you don't want to
-         use the smart device app)*
+      -  *(Required for running in release mode only)*
 
 Setting up the Hardware
 -----------------------
@@ -66,15 +63,16 @@ Setting up the Hardware
 -  Plug in the micro USB cable into the (P10) USB port on the EVAL-ADICUP3029,
    and the other end into the PC or laptop.
 
-Configuring the Software
-------------------------
-
-For this application you will need to install on your :ref:`IOS <eval-adicup3029 smart_app ios_app>` or :dokuwiki:`Android <resources/eval/user-guides/eval-adicup3029/smart_app/android_app>` device one of these apps.
-
 Outputting Data
 ---------------
 
 The data from the accelerometer will be sent over Bluetooth but can also be viewed using a **UART connection**.
+
+.. warning::
+
+   The IoTNode smart device app, previously used to view the data sent over
+   Bluetooth, has been discontinued and is no longer available on the App Store
+   or Google Play Store.
 
 Serial Terminal Output
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -95,35 +93,6 @@ Following is the UART configuration.
 .. image:: ../images/capture.png
    :align: center
    :width: 500
-
-Smart Device Output
-~~~~~~~~~~~~~~~~~~~
-
-Open up the IoTNode app on your Smart Phone or Tablet.
-
-.. image:: ../images/img_0005.png
-   :align: center
-   :width: 500
-
-Just press the Scan button on the bottom left corner in order for the app to
-start searching for Bluetooth devices.
-
-.. image:: ../images/img_0007.png
-   :align: center
-   :width: 500
-
-Once the device is visible press connect to access the information provided over **Bluetooth**.
-
-.. image:: ../images/img_0010.png
-   :align: center
-   :width: 500
-
-After connecting to the device and generating enough G acceleration(**minimum of 10 G** on any axis), information will be displayed on the application. To generate this high value of acceleration you can try and hit the board on your hand ( do not put to much force in order to avoid damages to the device ).
-
-.. tip::
-
-   For more information regarding the mobile application please use the link
-   for :ref:`Bluetooth Smart Device Apps <eval-adicup3029 smart_app>`
 
 Obtaining the Software
 ----------------------
@@ -184,6 +153,4 @@ The project is structured in 3 layers:
 -  Application layer - ADuCM3029 and EM9304 BLE
 
 The ADXL372 transmits data to ADuCM3029 controller through the Communication
-layer. The data is processed and sent over BLE to a mobile device.
-
-*End of Document*
+layer. The data is processed and sent over BLE.

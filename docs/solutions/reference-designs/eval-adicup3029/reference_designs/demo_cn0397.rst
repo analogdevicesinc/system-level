@@ -59,7 +59,6 @@ The following is a list of items needed in order to replicate this demo.
    -  CrossCore Embedded Studio (2.6.0 or higher)
    -  ADuCM302x DFP (2.0.0 or higher)
    -  ADICUP3029 BSP (1.0.0 or higher)
-   -  Android IoTNode App (optional)
    -  Serial Terminal Program (Required for running in release mode only)
 
       -  Such as Putty or Tera Term
@@ -95,7 +94,6 @@ allowing any light to reach the photodiodes within the first 5 second of the
 program start.
 
 Once all the channels have been calibrated, the circuit is now ready for use.
-The output data will be available for each LED on android device if enabled.
 
 .. image:: ../images/calibration_1.png
    :align: center
@@ -107,11 +105,16 @@ Once the hardware setupand software is configured, user needs to select how they
 want to view the data coming from Visible Light Detection\\Measurement
 demo.(CN0397)
 
-There are **three** different ways to visualize the data:
+There are **two** different ways to visualize the data:
 
 -  CrossCore Embedded Studio Console Window (through semihosting)
 -  Serial Terminal Program (such as Putty or Tera Term)
--  IoTNode Smart Device App
+
+.. warning::
+
+   The IoTNode smart device app, previously used to view the data sent over
+   Bluetooth, has been discontinued and is no longer available on the App Store
+   or Google Play Store.
 
 Depending on how you want to operate the board and visualize the data, there are two different options that must be selected from. Below is a table outlining the general operation, and you need to click on which **launch** file you need to program onto the EVAL-ADICUP3029, and hit the **<F5>** key on your keyboard.
 
@@ -124,35 +127,18 @@ Depending on how you want to operate the board and visualize the data, there are
 +---------------------------+-----------------------+---------------------------+
 | PC/Laptop Serial Terminal | No                    | ADICUP3029_Release.launch |
 +---------------------------+-----------------------+---------------------------+
-| IoTNode Smart App         | Yes                   | ADICUP3029_Debug.launch   |
-+---------------------------+-----------------------+---------------------------+
-| IoTNode Smart App         | No                    | ADICUP3029_Release.launch |
-+---------------------------+-----------------------+---------------------------+
 
 |
 
 Debug Launch Mode
 ~~~~~~~~~~~~~~~~~
 
-**Debug launch mode** is used when connected to the debugger. In debug mode, all the outputs are directed to the console window of the CrossCore tools via semihosting. The data is also sent by default to the IoTNode smart app (ADI_APP_USE_BLUETOOTH =1), but can be turned of if desired by setting ADI_APP_USE_BLUETOOTH = 0.
+**Debug launch mode** is used when connected to the debugger. In debug mode, all the outputs are directed to the console window of the CrossCore tools via semihosting. The data is also sent over Bluetooth by default (ADI_APP_USE_BLUETOOTH = 1), but this can be turned off if desired by setting ADI_APP_USE_BLUETOOTH = 0.
 
 .. image:: ../images/debug_mode_ble.png
    :align: center
 
-Figure shows when ADI_APP_USE_BLUETOOTH is set to 1, sensor data is sent to the
-smart app. If you have the app installed on your phone, these figure shows the
-output on android device.
-
-.. important::
-
-   Do not try to connect directly (or pair) to the EVAL-ADICUP3029 from your
-   phone.
-
-   -  Simply open up the IoTNode application on your phone.
-   -  "Scan" for nearby demos.
-   -  Once you find your demo, click on it to open it up.
-
-|image2| |image3|
+Figure shows the console output when ADI_APP_USE_BLUETOOTH is set to 1.
 
 Figure shows when ADI_APP_USE_BLUETOOTH is set to 0.
 
@@ -162,7 +148,7 @@ Figure shows when ADI_APP_USE_BLUETOOTH is set to 0.
 Release Launch Mode
 ~~~~~~~~~~~~~~~~~~~
 
-**Release launch mode** is used for running without the debugger connected. When in release mode, console output is redirected to UART. Bluetooth is enabled, and sensor data is sent to android application. If disabled, sensor data is directed only to the UART. If you are using the UART to make print to the PC/laptop, here are the settings your TCP client must be set too. Following is the UART configuration.
+**Release launch mode** is used for running without the debugger connected. When in release mode, console output is redirected to UART. Bluetooth is enabled, and sensor data is also sent over Bluetooth. If disabled, sensor data is directed only to the UART. If you are using the UART to make print to the PC/laptop, here are the settings your TCP client must be set too. Following is the UART configuration.
 
 ::
 
@@ -173,25 +159,13 @@ Release Launch Mode
      Stop: 1 bit
      Flow Control: none
 
-If *ADI_APP_USE_BLUETOOTH* is set to 1, BLE will advertise and UART terminal will wait for an connection. Now start the Android App and tap scan. Once device is found, App will show **CN0397 Light Demo** which is the Bluetooth device name for **ADICUP3029_CN0397** demo. Tap on it to connect. Sensor data can now be seen on Android App as well as terminal. If you have the app installed on your phone, these figure shows the output on android device.
-
-.. important::
-
-   Do not try to connect directly (or pair) to the EVAL-ADICUP3029 from your
-   phone.
-
-   -  Simply open up the IoTNode application on your phone.
-   -  "Scan" for nearby demos.
-   -  Once you find your demo, click on it to open it up.
+If *ADI_APP_USE_BLUETOOTH* is set to 1, BLE will advertise as
+**CN0397 Light Demo**, which is the Bluetooth device name for the
+**ADICUP3029_CN0397** demo, and the UART terminal will wait for a connection.
+Figure shows the UART terminal output when ADI_APP_USE_BLUETOOTH is set to 1.
 
 .. image:: ../images/release_mode_ble.png
    :align: center
-
-|image4| |image5|
-
-.. important::
-
-   Visible Light Detection Demo (ADICUP3029_CN0397) only works with Android App.
 
 Obtaining the Sotware
 ---------------------
@@ -261,22 +235,8 @@ cn0397_app.cpp and cn0397.h are the main source and header files related to **AD
 
 **pinmux.c** – contains GPIO pinmuxing for UART and SPI.
 
-*End of Document*
-
 .. |image1| image:: ../images/adt7420_demo_launch_configurations.png
    :width: 200
-
-.. |image2| image:: ../images/screenshot_20170526-134458.png
-   :width: 450
-
-.. |image3| image:: ../images/screenshot_20170526-140134.png
-   :width: 400
-
-.. |image4| image:: ../images/screenshot_20170526-134458.png
-   :width: 450
-
-.. |image5| image:: ../images/screenshot_20170526-140134.png
-   :width: 400
 
 .. |image6| image:: ../images/bug.png
    :width: 30

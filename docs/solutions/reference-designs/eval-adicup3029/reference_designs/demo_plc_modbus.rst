@@ -1169,8 +1169,6 @@ The HART protocol is proprietary, customers implementing a full HART stack shoul
 
    Enter Option:
 
-*End of Document*
-
 .. |Common registers| image:: ../images/cn0435_qmodmaster_general_reg.png
    :width: 1500
 

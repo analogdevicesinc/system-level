@@ -80,9 +80,6 @@ Applications:
    reference_designs/demo_plc_modbus
    reference_designs/demo_pmodacl2
    reference_designs/smart_greenhouse
-   smart_app
-   smart_app/ble_connect
-   smart_app/ios_app
    software
    software/adicup3029
    software/aducm302x
