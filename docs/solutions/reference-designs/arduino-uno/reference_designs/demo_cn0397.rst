@@ -1,3 +1,5 @@
+.. _arduino-uno reference_designs demo_cn0397:
+
 RGB Visible Light Detection Demo using the Arduino Uno
 ======================================================
 
@@ -18,7 +20,7 @@ photosynthetically active.
 
 The **EVAL-CN0397-ARDZ** board uses :adi:`ad8500`, a low power,
 precision CMOS op amp with a low input bias current of a typical 1pA
-which is used in a transipedance amplifier configuration to convert the
+which is used in a transimpedance amplifier configuration to convert the
 current output of the photodiodes into voltage. It also features
 :adi:`ad7798` a 3-channel, low noise, low power 16-bit ADC that converts
 the analog voltage into digital data in for the processing of data into
@@ -34,7 +36,7 @@ provide light intensity and light concentration for each color.
    :width: 500
 
 The 16-bits ADC data are received using **SPI interface** of the
-EVAL-ADICUP360 board. The **UART interface** (**9600** baud rate and
+Arduino Uno board. The **UART interface** (**9600** baud rate and
 **8-bits** data length) is used to send(and to receive) data to (from)
 a terminal window.
 
@@ -140,7 +142,6 @@ allowing any light to reach the photodiodes within the first 5 second of the
 program start.
 
 Once all the channels have been calibrated, the circuit is now ready for use.
-The output data will be available for each LED on android device if enabled.
 
 .. image:: ../images/calibration_1.png
    :align: center

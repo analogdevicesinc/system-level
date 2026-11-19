@@ -34,7 +34,6 @@ The following is a list of items needed in order to replicate this demo.
    -  CrossCore Embedded Studio (2.6.0 or higher)
    -  ADuCM302x DFP (2.0.0 or higher)
    -  ADICUP3029 BSP (1.0.0 or higher)
-   -  Android IoTNode App (optional - For Bluetooth transmission only)
    -  Serial Terminal Program (Required for running in release mode only)
 
       -  Such as Putty or Tera Term
@@ -63,11 +62,16 @@ Outputting Data
 Once the hardware is setup and software is configured, user needs to select how
 they want to view the data coming from the temperature sensor(ADT7420).
 
-There are **three** different ways to visualize the data:
+There are **two** different ways to visualize the data:
 
 -  CrossCore Embedded Studio Console Window (through semihosting)
 -  Serial Terminal Program (such as Putty or Tera Term)
--  IoTNode Smart Device App
+
+.. warning::
+
+   The IoTNode smart device app, previously used to view the data sent over
+   Bluetooth, has been discontinued and is no longer available on the App Store
+   or Google Play Store.
 
 Depending on how you want to operate the board and visualize the data, there are two different options that must be selected from. Below is a table outlining the general operation, and you need to click on which **launch** file you need to program onto the EVAL-ADICUP3029, and hit the **<F5>** key on your keyboard.
 
@@ -80,37 +84,18 @@ Depending on how you want to operate the board and visualize the data, there are
 +---------------------------+-----------------------+---------------------------+
 | PC/Laptop Serial Terminal | No                    | ADICUP3029_Release.launch |
 +---------------------------+-----------------------+---------------------------+
-| IoTNode Smart App         | Yes                   | ADICUP3029_Debug.launch   |
-+---------------------------+-----------------------+---------------------------+
-| IoTNode Smart App         | No                    | ADICUP3029_Release.launch |
-+---------------------------+-----------------------+---------------------------+
 
 |
 
 Debug Launch Mode
 ~~~~~~~~~~~~~~~~~
 
-**Debug launch mode** is used when connected to the debugger. In debug mode, all the outputs are directed to the console window of the CrossCore tools via semihosting. The data is also sent by default to the IoTNode smart app (ADI_APP_USE_BLUETOOTH =1), but can be turned of if desired by setting ADI_APP_USE_BLUETOOTH = 0.
+**Debug launch mode** is used when connected to the debugger. In debug mode, all the outputs are directed to the console window of the CrossCore tools via semihosting. The data is also sent over Bluetooth by default (ADI_APP_USE_BLUETOOTH = 1), but this can be turned off if desired by setting ADI_APP_USE_BLUETOOTH = 0.
 
-Figure shows when ADI_APP_USE_BLUETOOTH is set to 1, sensor data is sent to
-android application.
+Figure shows the console output when ADI_APP_USE_BLUETOOTH is set to 1.
 
 .. image:: ../images/ad7420_debug_outputble.png
    :width: 920
-
-If you have the app installed on your phone, these figure shows the output on
-android device.
-
-.. important::
-
-   Do not try to connect directly (or pair) to the EVAL-ADICUP3029 from your
-   phone.
-
-   -  Simply open up the IoTNode application on your phone.
-   -  "Scan" for nearby demos.
-   -  Once you find your demo, click on it to open it up.
-
-|image2| |image3|
 
 It's important to remember that when you use the Debug.launch file that you hit
 the "play" button when using the tools or else your program will not run.
@@ -118,7 +103,7 @@ the "play" button when using the tools or else your program will not run.
 Release Launch Mode
 ~~~~~~~~~~~~~~~~~~~
 
-**Release launch mode** is used for running without the debugger connected. When in release mode, console output is redirected to UART. Bluetooth is enabled, and sensor data is sent to android application. If disabled, sensor data is directed only to the UART. If you are using the UART to make print to the PC/laptop, here are the settings your TCP client must be set too. Following is the UART configuration.
+**Release launch mode** is used for running without the debugger connected. When in release mode, console output is redirected to UART. Bluetooth is enabled, and sensor data is also sent over Bluetooth. If disabled, sensor data is directed only to the UART. If you are using the UART to make print to the PC/laptop, here are the settings your TCP client must be set too. Following is the UART configuration.
 
 ::
 
@@ -133,20 +118,6 @@ Figure shows when ADI_APP_USE_BLUETOOTH is set to 1
 
 .. image:: ../images/adt7420_release_outputble.png
    :width: 920
-
-If you have the app installed on your phone, these figure shows the output on
-android device.
-
-.. important::
-
-   Do not try to connect directly (or pair) to the EVAL-ADICUP3029 from your
-   phone.
-
-   -  Simply open up the IoTNode application on your phone.
-   -  "Scan" for nearby demos.
-   -  Once you find your demo, click on it to open it up.
-
-|image4| |image5|
 
 Obtaining the Software
 ----------------------
@@ -213,26 +184,5 @@ adt7420_app.cpp and adt7420_app.h are the main source and header files related t
 
 **pinmux.c** – contains GPIO pinmuxing for UART and SPI.
 
-More Information
-----------------
-
-.. note::
-
-   See :dokuwiki:`resources/eval/user-guides/eval-adicup3029/reference_designs/ble_packet <resources/eval/user-guides/eval-adicup3029/reference_designs/ble_packet>`
-
-*End of Document*
-
 .. |image1| image:: ../images/adt7420_demo_launch_configurations.png
    :width: 200
-
-.. |image2| image:: ../images/adt7420_adv.png
-   :width: 400
-
-.. |image3| image:: ../images/screenshot_2017-05-28-15-43-32.png
-   :width: 300
-
-.. |image4| image:: ../images/adt7420_adv.png
-   :width: 400
-
-.. |image5| image:: ../images/screenshot_2017-05-28-15-43-32.png
-   :width: 300

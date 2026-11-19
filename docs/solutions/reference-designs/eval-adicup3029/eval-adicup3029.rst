@@ -39,7 +39,7 @@ The :adi:`EVAL-ADICUP3029` is an Arduino Uno form factor compatible platform bas
    -  :ref:`EVAL-CN0418-ARDZ Shield <eval-adicup3029 hardware cn0418>`
    -  :dokuwiki:`EVAL-CN0428-EBZ Shield <resources/eval/user-guides/circuits-from-the-lab/cn0428>`
    -  :dokuwiki:`EVAL-CN0429-EBZ Shield <resources/eval/user-guides/circuits-from-the-lab/cn0429>`
-   -  :dokuwiki:`EVAL-CN0503-ARDZ Shield <resources/eval/user-guides/circuits-from-the-lab/cn0503>`
+   -  :ref:`EVAL-CN0503-ARDZ Shield <eval-cn0503-ardz>`
    -  :dokuwiki:`EVAL-CN0507-ARDZ Shield <resources/eval/user-guides/circuits-from-the-lab/cn0507>`
    -  :dokuwiki:`EVAL-CN0510-ARDZ Shield <resources/eval/user-guides/circuits-from-the-lab/cn0510>`
    -  :dokuwiki:`EVAL-CN0531-PMDZ PMOD <resources/eval/user-guides/circuits-from-the-lab/cn0531>`
@@ -54,11 +54,6 @@ The :adi:`EVAL-ADICUP3029` is an Arduino Uno form factor compatible platform bas
    -  **Deprecated -** :ref:`Sensor Application Software Driver Pack <eval-adicup3029 software sensors>`
    -  **Deprecated -** :ref:`Bluetooth Low Energy (BLE) Software Pack <eval-adicup3029 software ble_sw>`
    -  **Deprecated -** :ref:`Wi-Fi Software Pack <eval-adicup3029 software wifi_sw>`
-
--  :ref:`Bluetooth Smart Device Apps <eval-adicup3029 smart_app>`
-
-   -  **Deprecated -** :ref:`iOS Smart Device Application <eval-adicup3029 smart_app ios_app>`
-   -  **Deprecated -** :ref:`Interfacing Data with IoTNode <eval-adicup3029 smart_app ble_connect>`
 
 -  :ref:`Example Projects with Setup Instructions <eval-adicup3029 reference_designs>`
 
