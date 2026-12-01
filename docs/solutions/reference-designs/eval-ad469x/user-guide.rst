@@ -409,7 +409,7 @@ The driver source code is available at:
      - :git-linux:`drivers/iio/adc/ad4691.c`
      - \-
 
-The Linux driver is always exposed via the :ref:`iio`. To get started with
+The Linux driver is always exposed via the :external+libiio:doc:`IIO subsystem <iio/index>`. To get started with
 Linux drivers, see the :ref:`linux-kernel` page, and for no-OS drivers,
 checkout :external+no-OS:doc:`drivers_guide`.
 
