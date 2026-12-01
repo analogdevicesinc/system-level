@@ -4,7 +4,7 @@ Libiio command line utility
 """""""""""""""""""""""""""
 
 Libiio provides five main userspace help/utilities to ease
-development of software interfacing :ref:`Linux Industrial I/O <iio>` (IIO) devices:
+development of software interfacing :external+libiio:doc:`Linux Industrial I/O <iio/index>` (IIO) devices:
 
 - :ref:`libiio iio_attr` : read and write IIO attributes.
 - :ref:`libiio iio_info` : dump the IIO attributes.

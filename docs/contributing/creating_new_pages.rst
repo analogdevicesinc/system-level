@@ -18,7 +18,7 @@ version controlled with a particular source code, or in other words,
 
 Due to this, there are multiple topics,
 for example, there is information from
-:ref:`linux drivers`
+Linux drivers
 to
 :ref:`Evaluation boards user guides <reference-designs>`.
 
