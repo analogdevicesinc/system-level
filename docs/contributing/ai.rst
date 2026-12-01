@@ -72,6 +72,31 @@ also provides a ``Copy content`` button that copies the page as Markdown, which
 uses :git+doctools:`adi_doctools/theme/harmonic/scripts/html2md.js`; the MCP
 uses :git+doctools:`adi_doctools/cli/aux_html2md.py` to convert with Python.
 
+Ask the docs
+~~~~~~~~~~~~
+
+The rendered documentation has an ``Ask the docs`` chat box. It answers with
+the current page as context and can search the documentation. The default model
+is Kapa, a cloud model.
+
+To use your own local model, open the ``Model`` menu, click ``Add model
+gateway``, and enter the URL of a server that implements the OpenAI Responses
+API (``/v1/responses``) and lists its models at ``/v1/models``.
+
+With `llama.cpp <https://github.com/ggml-org/llama.cpp>`__, start it with:
+
+.. shell::
+
+   $ llama-server -m model.gguf --alias local -ngl 99 -c 32768 --port 8088
+
+Then add ``http://127.0.0.1:8088`` (matching port) as the gateway. The models
+are queried and you can *ask the docs* with the conversation only on your
+machine (never sent to the cloud).
+
+Due to the `mixed content <https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Mixed_content>`__
+restriction, only ``localhost`` and ``127.0.0.1`` work with HTTP; HTTPS is
+needed for any other address (e.g., ``192.168.1.10``).
+
 The coding harness
 ------------------
 
