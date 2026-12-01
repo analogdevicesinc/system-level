@@ -90,16 +90,6 @@ System Level Documentation
          Build guides for the Linux kernel and devicetrees across supported
          platforms.
 
-      .. card:: Linux drivers
-         :ref: linux drivers
-
-         .. container:: landing-icon icon-linux-drivers
-
-            ..
-
-         Linux kernel drivers for connecting devices and accessing their
-         functionality.
-
       .. card:: Software
          :ref: software
 

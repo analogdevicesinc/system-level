@@ -155,7 +155,7 @@ It can be used to gather, manage and compare processed sample data from
 the EVAL-CN0363-PMDZ.
 
 Since the Linux drivers used for the EVAL-CN0363-PMDZ use the
-:ref:`IIO framework <iio>` it is possible
+:external+libiio:doc:`IIO framework <iio/index>` it is possible
 to use the
 :ref:`IIO-Scope <iio-oscilloscope>`
 to access the raw sample data from the EVAL-CN0363-PMDZ. This is mainly

@@ -151,7 +151,7 @@ The drivers source code are available at:
 
 The no-OS driver is divided into a core driver and a tinyIIO layer to be used
 with :ref:`libiio`.
-The Linux driver is always exposed via the :ref:`iio`.
+The Linux driver is always exposed via the :external+libiio:doc:`IIO subsystem <iio/index>`.
 
 To get started with no-OS drivers, checkout :external+no-OS:doc:`drivers_guide`,
 and for Linux drivers the :ref:`linux-kernel` page.
@@ -194,7 +194,7 @@ iio example uses the tinyIIO layer to expose the device to :ref:`libiio`.
 The precision-converters-firmware project also expose the device to :ref:`libiio`,
 differentiating only on the target carrier.
 
-Since the Linux driver exposes the device via the :ref:`iio`, no project is
+Since the Linux driver exposes the device via the :external+libiio:doc:`IIO subsystem <iio/index>`, no project is
 required to leverage the device on Linux targets
 (CoraZ7S and DE10-Nano).
 
