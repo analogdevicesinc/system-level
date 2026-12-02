@@ -1,4 +1,5 @@
-name: Build PDF ${{ inputs.url }}
+name: Build PDF
+run-name: Build PDF ${{ inputs.url }}
 
 on:
   workflow_dispatch:
