@@ -59,5 +59,6 @@ Cortex-A5 and Cortex-A55 can also run 32-bit or 64-bit Linux respectively.
    setup
    adsp-clock-architecture
    system-protection
+   sc589-otp
    use-cases
    boms/index
