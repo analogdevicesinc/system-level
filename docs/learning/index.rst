@@ -6,6 +6,7 @@ Learning! Tutorials, Workshops, Etc
 .. toctree-preview::
 
    demo_hp_analog_meets_ai/index
+   demo_adi_datax_rf_data_offload_to_hpc_systems_via_pcie/index
    an_industrial_story/index
    ADS-B_airplane_tracking_tutorial/index
    monopulse-tracker/index
