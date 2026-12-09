@@ -41,7 +41,7 @@ html_js_files = [
 
 # -- Custom extensions configuration ------------------------------------------
 
-mermaid_d3_zoom = True
+mermaid_fullscreen = False
 
 # -- External docs configuration ----------------------------------------------
 
