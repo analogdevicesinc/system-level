@@ -4,7 +4,7 @@ Libiio
 """"""
 
 Libiio is a library that has been developed by Analog Devices to ease the
-development of software interfacing :ref:`iio` devices.
+development of software interfacing :external+libiio:doc:`Linux Industrial I/O <iio/index>` devices.
 
 The library abstracts the low-level details of the hardware, and provides a
 simple yet complete programming interface that can be used for advanced

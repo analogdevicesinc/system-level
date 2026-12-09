@@ -207,7 +207,7 @@ The driver source code is available at:
   The core driver supports both SPI (AD405x) and I3C (AD406x) variants.
 
 * **Linux:** The driver is integrated into the IIO subsystem and always exposes
-  the device via :ref:`iio`. It provides full support for IIO triggers, events,
+  the device via :external+libiio:doc:`IIO subsystem <iio/index>`. It provides full support for IIO triggers, events,
   buffers, and GPIO control.
 
 HDL reference design

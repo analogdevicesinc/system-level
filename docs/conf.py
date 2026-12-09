@@ -49,6 +49,7 @@ interref_repos = [
     'analog-attach',
     'doctools',
     'hdl',
+    'libiio/main',
     'pyadi-iio',
     'pyadi-dt',
     'pyadi-jif',
