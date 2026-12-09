@@ -4,7 +4,7 @@ This page details how to download Scopy 2.0 as well as a walkthrough example wit
 
 
 ## Installation
-- To download Scopy navigate to the {git-scopy}`Scopy V2.1.0 release page <releases/tag/v2.1.0>` and scroll to the bottom of the page. At the bottom of the page there will be several download links, download the version appropriate for your system.
+- To download Scopy navigate to the {git-scopy}`Scopy V2.1.0 release page <releases/tag/v2.1.0+>` and scroll to the bottom of the page. At the bottom of the page there will be several download links, download the version appropriate for your system.
 
 ```{image} scopy-dl-links.png
 :alt: Put Text Here to Describe the Image

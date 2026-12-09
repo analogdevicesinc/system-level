@@ -29,25 +29,27 @@ To create each "volume", two
 `toctrees <https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#directive-toctree>`__
 replicate the structure of the context top level.
 
-For example, while in :git-system-level:`docs/index.rst#L24`
+For example, while in :git-system-level:`docs/index.rst#L151`
 we have:
 
 .. code:: rst
 
-
    .. toctree::
-      :caption: Linux Kernel & Software
-      :maxdepth: 2
+      :caption: Firmware & Software
+      :maxdepth: 1
       :glob:
+      :hidden:
 
       linux/*/index
+      software/index
 
-At the specific context toctree (:git-system-level:`docs/linux/index.rst#L9`)
+At the specific context toctree (:git-system-level:`docs/linux/drivers/index.rst#L6`)
 we have:
 
 .. code:: rst
 
    .. toctree::
+      :titlesonly:
       :glob:
 
       */index

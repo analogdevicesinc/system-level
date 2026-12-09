@@ -138,9 +138,10 @@ Box dimensioning
    2cm per each dimension, depending on the operating conditions and box
    characteristics.
 
-.. note::
+..
+   .. note::
 
-   `Box dimensioning app <https://github.com/robotics-ai/tof_process_public/tree/main/box_measure>`_
+      Box dimensioning app
 
 People detection and tracking
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -154,9 +155,10 @@ People detection and tracking
    sitting on and the boundaries of the space such as the floor, walls and
    ceiling.
 
-.. note::
+..
+   .. note::
 
-   `People detection and tracking app <https://github.com/robotics-ai/tof_process_public/tree/main/door_sense>`_
+      People detection and tracking app
 
 Robot navigation
 ~~~~~~~~~~~~~~~~~
@@ -170,9 +172,10 @@ Robot navigation
    positioning is space, the 3D Smart Camera can enable an autonomous robot
    to navigate safely in an environment.
 
-.. note::
+..
+   .. note::
 
-   `Robot navigation app <https://github.com/robotics-ai/tof_process_public/tree/main/slam>`_
+      Robot navigation app
 
 Space mapping
 ~~~~~~~~~~~~~~
@@ -185,9 +188,10 @@ Space mapping
    real-time constraints. Applications include robot autonomous navigation
    and 3D space reconstruction.
 
-.. note::
+..
+   .. note::
 
-   `Space mapping app <https://github.com/robotics-ai/tof_process_public/tree/main/3d_mapping>`_
+      Space mapping app
 
 Getting your system up and running
 ------------------------------------

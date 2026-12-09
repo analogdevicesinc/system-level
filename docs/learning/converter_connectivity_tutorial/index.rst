@@ -116,13 +116,13 @@ and much more. Even the simplified block diagram is pretty daunting:
 
 If the Pluto wasn't scary enough, the :adi:`Phased Array (Phaser) Development
 Platform <cn0566>` might be a step in that direction. It incorporates two
-:adi:`ADAR1000 <adiADAR1000>` beamformers, an :adi:`ADF4159 <AF4159>` Fast
-Waveform Generating, 13 GHz, Fractional-N Frequency Synthesizer and uses the
-Pluto as its IF digitizer. It's also got a :adi:`AD7291 <AD7291>` 8-Channel,
-I2C, 12-Bit SAR ADC with Temperature Sensor for basic monitoring; a simple
-device by comparison, but it's got its own device driver, and is adjacent the
-more complex devices both physically and in software.
-
+:adi:`ADAR1000` beamformers, an :adi:`ADF4159` Fast Waveform Generating, 13 GHz,
+Fractional-N Frequency Synthesizer and uses the Pluto as its IF digitizer. It's
+also got a :adi:`AD7291 <AD7291>` 8-Channel, I2C, 12-Bit SAR ADC with 
+Temperature Sensor for basic monitoring; a simple device by comparison, but it's
+got its own device driver, and is adjacent the more complex devices both
+physically and in software.
+ 
 .. _fig-2-23-2023_4-37-00_pm:
 
 .. figure:: 2-23-2023_4-37-00_pm.png

@@ -21,9 +21,8 @@ Pre-built Linux images are available for the following hardware configurations:
    * - Carrier
      - FMC Card
    * - `Arria 10 GX <https://www.altera.com/products/devkit/po-3017/arria-10-gx-fpga-development-kit>`_
-     - :adi:`EVAL-ADRV9008-9009`, :adi:`ADRV9371`, :adi:`EVAL-AD-FMCDAQ2-EBZ`,
-       :adi:`EVAL-AD-FMCDAQ3-EBZ`
-   * - `Arria V GT <https://www.altera.com/products/devkit/po-3017/arria-v-gt-fpga-development-kit>`_
+     - :adi:`EVAL-ADRV9008-9009`, :adi:`EVAL-ADRV9371`, :adi:`AD-FMCDAQ2-EBZ`, :adi:`AD-FMCDAQ3-EBZ`
+   * - `Arria V GT <https://www.altera.com/products/fpga/arria-v/gt>`_
      - :adi:`AD-FMCJESDADC1-EBZ`
 
 ..

@@ -1,6 +1,6 @@
 # SD Card Flashing
 
-The AD-JUPITER-EBZ ships with an SD card, but this SD card MUST be updated with the latest Kuiper image. This image can be found {git-kuiper}`here <main:+actions/workflows/kuiper2_0-build.yml?query=branch:main>`. There are several ways to burn an image onto the SD Card, but the following way is recommended.
+The AD-JUPITER-EBZ ships with an SD card, but this SD card MUST be updated with the latest Kuiper image. This image can be found {git-kuiper}`here <actions/workflows/kuiper2_0-build.yml?query=branch:main+>`. There are several ways to burn an image onto the SD Card, but the following way is recommended.
 
 
 Before the SD Card gets programmed it must be formatted and erased. This can be done with the SD Card Formatter application (https://www.sdcardformatter.com/).
