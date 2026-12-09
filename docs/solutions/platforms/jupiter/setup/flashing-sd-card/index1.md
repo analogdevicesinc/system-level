@@ -9,7 +9,7 @@ The AD-JUPITER-EBZ ships with an SD card, but this SD card MUST be updated with 
 ## Download Kuiper Linux
 A given use case will dictate which SD card image should be used.
 
-**If using a single Jupiter:** {git-kuiper}`Kuiper 2.0 build <main:+actions/workflows/kuiper2_0-build.yml?query=branch:main>`.
+**If using a single Jupiter:** {git-kuiper}`Kuiper 2.0 build <actions/workflows/kuiper2_0-build.yml?query=branch:main+>`.
 
 On that page, you will see a number of “workflow run results”.  Click on the most recent one, at the top of the list, and download its “kuiper_full_64+_image”.  It will be a 2 to 3 GB file.
 

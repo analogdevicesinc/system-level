@@ -105,11 +105,11 @@ Background
 This tutorial builds on the concepts covered in:
 Introduction to the basic concepts of writing software to talk to
 external devices:
-`Converter Connectivity Tutorial </university/labs/software/iio_intro_toolbox>`__
+:doc:`Converter Connectivity Tutorial </learning/converter_connectivity_tutorial/index>`
 This tutorial that starts to deal with analyzing time series data:
-`Precision ADC Tutorial </university/labs/software/precision_adc_toolbox>`__
+:doc:`Precision ADC Tutorial </learning/tutorial_prec_adc/index>`
 And this workshop in which we actually build a simple test instrument:
-`Tools for Low Speed Mixed Signal System Design </university/labs/software/tools_for_low_speed_mix-sig_systems>`__
+:doc:`Tools for Low Speed Mixed Signal System Design </learning/tools_for_ls/index>`
 
 Slide Deck and Video
 ~~~~~~~~~~~~~~~~~~~~

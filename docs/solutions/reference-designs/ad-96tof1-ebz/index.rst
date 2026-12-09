@@ -99,13 +99,7 @@ case with different VCSEL.
 .. admonition:: Download
    :class: download
 
-   `Design files archive <https://www.analog.com/media/en/technical-documentation/evaluation-documentation/ad-96tof1-ebz-design-files.zip>`_
-
-   The archive contains:
-
-   -  Rev. B hardware design files (tof_laser_revb.zip)
-   -  Rev. C hardware design files (tof_laser_revc.zip)
-   -  Rev. D hardware design files (tof_laser_revd.zip)
+   `Hardware design files (including schematics, BoM and layout) <https://www.analog.com/media/en/technical-documentation/evaluation-documentation/ad-96tof1-ebz-design-files.zip>`_
 
 --------------
 
