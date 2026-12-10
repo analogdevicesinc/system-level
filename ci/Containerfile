@@ -1,4 +1,4 @@
-FROM opensuse/leap:16.0
+FROM opensuse/tumbleweed:latest
 
 ENV version=v1
 ARG bashrc=https://raw.githubusercontent.com/analogdevicesinc/doctools/refs/heads/ci/bashrc
@@ -8,23 +8,23 @@ ARG gh_actions_runner_sh=https://raw.githubusercontent.com/analogdevicesinc/doct
 ARG fetch_fonts_sh=https://raw.githubusercontent.com/analogdevicesinc/doctools/refs/heads/main/ci/fetch-fonts.sh
 ARG install_git_lfs_sh=https://raw.githubusercontent.com/analogdevicesinc/doctools/refs/heads/main/ci/install-git-lfs.sh
 
-RUN zypper update -y
+RUN zypper dup -y
 RUN zypper install -y --no-recommends \
     bash ca-certificates ca-certificates-mozilla chromium coreutils curl findutils \
-    fontconfig git gzip jq libicu libcairo2 make nodejs24 npm24 openssh openssl \
+    fontconfig git gzip jq libicu libcairo2 make openssh openssl \
     python313 python313-pip tar zip unzip wget xz \
-    texlive-scheme-small texlive-latexmk \
-    texlive-wrapfig texlive-framed texlive-needspace texlive-capt-of \
-    texlive-fncychap texlive-tabulary texlive-titlesec texlive-pict2e \
-    texlive-ellipse texlive-ifoddpage texlive-adjustbox texlive-collectbox \
-    texlive-varwidth texlive-fvextra texlive-wrapstuff texlive-zref \
-    texlive-tcolorbox texlive-tikzfill texlive-pdfcol texlive-fontawesome5
+    texlive-collection-latex texlive-latexmk texlive-xetex \
+    texlive-booktabs texlive-caption texlive-capt-of texlive-cmap texlive-ellipse \
+    texlive-enumitem texlive-eso-pic texlive-float texlive-fncychap \
+    texlive-fontawesome5 texlive-fontspec texlive-footnotehyper texlive-framed \
+    texlive-fvextra texlive-graphics-def texlive-lineno texlive-listings \
+    texlive-microtype texlive-needspace texlive-parskip texlive-pdfcol \
+    texlive-pict2e texlive-tabulary texlive-tcolorbox texlive-tikzfill \
+    texlive-titlesec texlive-unicode-math texlive-upquote texlive-varwidth \
+    texlive-wrapfig texlive-wrapstuff texlive-xcolor texlive-zref \
+    texlive-adjustbox texlive-collectbox texlive-ifoddpage
 RUN update-ca-certificates
 RUN ln -s /usr/bin/python3.13 /usr/local/bin/python3
-
-ENV PUPPETEER_SKIP_DOWNLOAD=true
-ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
-RUN npm install -g @mermaid-js/mermaid-cli@12.2.0 && npm cache clean --force
 
 RUN useradd -m runner
 WORKDIR /home/runner
@@ -32,13 +32,21 @@ WORKDIR /home/runner
 ADD ${gh_actions_runner_sh} .
 RUN bash ./gh-actions-runner.sh && rm ./gh-actions-runner.sh
 
+ENV PATH=/home/runner/externals/node24/bin:$PATH
+ENV PUPPETEER_SKIP_DOWNLOAD=true
+ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+RUN npm install --prefix /usr/local -g @mermaid-js/mermaid-cli@12.2.0 && npm cache clean --force
+
 ADD ${install_git_lfs_sh} ./install-git-lfs.sh
 RUN bash ./install-git-lfs.sh \
         v3.8.1 \
         6ab3e7ffa03014f3ca574f06c1df835ccf9e8c079a3c5c1134b95bdff9c106c0 && \
     rm ./install-git-lfs.sh && \
-    git lfs install --system --skip-smudge && \
-    zypper clean -a
+    git lfs install --system --skip-smudge
+
+RUN remove="$(rpm -qa --qf '%{NAME}\n' 'texlive-tex4ht*' 'java-*-openjdk*' 'javapackages-*')" && \
+    if [ -n "$remove" ]; then rpm -e --nodeps $remove; fi && \
+    zypper clean -a && rpm -e zypper
 
 ADD ${fetch_fonts_sh} ./fetch-fonts.sh
 RUN bash ./fetch-fonts.sh /usr/local/share/fonts/doctools ttf && rm ./fetch-fonts.sh && fc-cache -f
