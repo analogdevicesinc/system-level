@@ -17,7 +17,8 @@ RUN zypper install -y --no-recommends \
     texlive-wrapfig texlive-framed texlive-needspace texlive-capt-of \
     texlive-fncychap texlive-tabulary texlive-titlesec texlive-pict2e \
     texlive-ellipse texlive-ifoddpage texlive-adjustbox texlive-collectbox \
-    texlive-varwidth texlive-fvextra texlive-wrapstuff
+    texlive-varwidth texlive-fvextra texlive-wrapstuff texlive-zref \
+    texlive-tcolorbox texlive-tikzfill texlive-pdfcol texlive-fontawesome5
 RUN update-ca-certificates
 RUN ln -s /usr/bin/python3.13 /usr/local/bin/python3
 
