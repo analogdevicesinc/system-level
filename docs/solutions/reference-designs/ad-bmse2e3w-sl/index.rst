@@ -144,7 +144,7 @@ By default (upon purchase), the AD+BMSE2E3W+SL board comes with a MAX32625PICO p
 Otherwise, if you are using a new MAX32625PICO programmer (that is not part of the original kit), make sure to flash it first with the correct firmware image before connecting it to the AD-BMSE2E3W-SL board. If you do not know how to load the image, follow the instructions below:
 
 #. Download the firmware image:
-   :downgit-max32625pico-firmware-images:`MAX32625PICO Firmware Image for MAX32690 <master:bin/max32625_max32690evkit_if_crc_swd_v1.0.7.bin>`
+   :git+max32625pico-firmware-images:`MAX32625PICO Firmware Image for MAX32690 <master:bin/max32625_max32690evkit_if_crc_swd_v1.0.7.bin>`
 
 #. Do not connect the MAX32625PICO to the AD-BMSE2E3W-SL Board yet.
 
