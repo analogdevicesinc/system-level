@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       url:
-        description: Collection URL
+        description: Docs root or collection page
         required: true
         type: string
 
@@ -31,9 +31,17 @@ jobs:
         URL: ${{ inputs.url }}
       run: |
         source ../venv/bin/activate
-        adoc custom-doc --drop-missing-extensions \
-          --builder pdf "$URL"
-        pdf="$(ls -t build/latex/*.pdf | head -n 1 || :)"
+        dirname=$(basename "${URL%%[?#]*}" | sed 's/^index\.html$//')
+        [ -n "$dirname" ] || dirname=$(basename "$(dirname "${URL%%[?#]*}")")
+        page=$(curl -fsSL "$URL" || :)
+        if grep -q 'data-content_root="./"' <<< "$page" &&
+           grep -q "<meta name=\"repository\" content=\"$dirname\"" <<< "$page"; then
+          git clone --depth 1 "https://github.com/analogdevicesinc/$dirname.git" repo
+          adoc serve --once --builder pdf --directory repo
+        else
+          adoc custom-doc --drop-missing-extensions --builder pdf "$URL"
+        fi
+        pdf="$(find . -path '*/latex/*.pdf' -printf '%T@ %p\n' | sort -rn | head -n 1 | cut -d' ' -f2-)"
         [ -n "$pdf" ] || { echo "::error ::Failed to find built pdf."; exit 1; }
         echo "pdf=$pdf" >> "$GITHUB_OUTPUT"
 
