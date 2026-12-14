@@ -1,0 +1,45 @@
+Each firmware release tag pins the Git submodules needed to reproduce that
+release. Clone the {{ version }} tag with its submodules:
+
+.. shell::
+
+   $ git clone --branch {{ version }} --recurse-submodules \
+       https://github.com/analogdevicesinc/{{ repo }}.git
+
+Source layout
+-------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Submodule
+     - Role
+   * - :git-linux:`linux <+>`
+     - ADI Linux kernel, drivers, and device trees.
+   * - :git-hdl:`hdl <+>`
+     - FPGA design under ``projects/{{ target }}``.
+   * - :git-u-boot:`u-boot <+>`
+     - U-Boot bootloader.
+   * - :git-buildroot:`buildroot <+>`
+     - Cross-toolchain setup and root filesystem build.
+   * - :git-br2-external:`br2-external <+>`
+     - ADI Buildroot configurations and board files under
+       ``board/adi/{{ target }}``.
+
+See :ref:`{{ id }} building_the_image` to build the checked-out sources.
+
+Updating your repository
+------------------------
+
+To switch an existing clone to a release tag, fetch tags and check out the
+one you want:
+
+.. shell::
+
+   $ git fetch --tags
+   $ git switch --detach {{ version }}
+   $ git submodule sync --recursive
+   $ git submodule update --init --recursive
+
+Use the submodule revisions recorded by the tag rather than updating each
+submodule independently.

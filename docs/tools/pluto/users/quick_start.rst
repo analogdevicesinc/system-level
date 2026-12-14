@@ -12,9 +12,9 @@ the way.
 
 Install the drivers for your operating system:
 
-* :ref:`Windows <pluto-m2k drivers windows>`
-* :ref:`Linux <pluto-m2k drivers linux>`
-* :ref:`MAC <pluto-m2k drivers osx>`
+* :ref:`Windows <pluto drivers windows>`
+* :ref:`Linux <pluto drivers linux>`
+* :ref:`MAC <pluto drivers osx>`
 
 2. Plug the device in to USB, and check things are working
 -----------------------------------------------------------

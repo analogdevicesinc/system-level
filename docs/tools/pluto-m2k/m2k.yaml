@@ -1,0 +1,14 @@
+id: m2k
+name: ADALM2000 (M2K)
+short: M2K
+version: v0.34
+repo: m2k-fw
+git: git-m2k-fw
+zip: m2k
+target: m2k
+product: M2k (ADALM-2000)
+drive: M2k
+pid: b672
+dfu_pid: b675
+udev: 53-adi-m2k-usb.rules
+network_since: v0.21

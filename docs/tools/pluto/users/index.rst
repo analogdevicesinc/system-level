@@ -42,10 +42,10 @@ Software
 
 - :ref:`Quick Start <pluto users quick_start>`
 - Installing Device Drivers on:
-  :ref:`Windows <pluto-m2k drivers windows>`,
-  :ref:`Linux <pluto-m2k drivers linux>`,
-  :ref:`MAC <pluto-m2k drivers osx>`
-- :ref:`Upgrading Firmware <pluto-m2k firmware>`
+  :ref:`Windows <pluto drivers windows>`,
+  :ref:`Linux <pluto drivers linux>`,
+  :ref:`MAC <pluto drivers osx>`
+- :ref:`Upgrading Firmware <pluto firmware>`
 - :ref:`Calibrating <pluto users calibration>`
 - :ref:`Customizing <pluto users customizing>`
 

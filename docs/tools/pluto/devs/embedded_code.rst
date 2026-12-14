@@ -4,7 +4,7 @@ Building Apps For PlutoSDR Standalone
 =======================================
 
 PlutoSDR includes a single-core ARM® Cortex™-A9 MPCore™ running at 666.66 MHz
-for which ADI provides a :git-buildroot:`BuildRoot <pluto:README>` based Linux
+for which ADI provides a :git-buildroot:`Buildroot <+>`-based Linux
 distribution. This is part of the firmware provided with PlutoSDR. Many users
 of PlutoSDR run applications on a local PC and stream data to and from
 PlutoSDR in frameworks like GNU Radio or MATLAB. However, since PlutoSDR is
@@ -13,6 +13,37 @@ can be cross-compiled on a host, and then run on PlutoSDR itself like any
 other Linux system. This page will discuss an example application, including
 the necessary tools, to build applications on a host machine and run them
 directly on the PlutoSDR.
+
+Building for PlutoSDR v0.40
+---------------------------
+
+Use the Arm GNU Toolchain 14.2.Rel1 for ``arm-none-linux-gnueabihf`` and the
+PlutoSDR v0.40 sysroot from :ref:`pluto firmware downloads`. If you have
+already :ref:`built the firmware <pluto building_the_image>`, the compiler
+is in ``buildroot/output/host/bin/`` and the sysroot is in
+``buildroot/output/staging/``.
+
+For a standalone toolchain installation, add its ``bin/`` directory to your
+PATH. Extract the matching sysroot archive into your project directory and
+pass its ``staging/`` directory to the compiler:
+
+.. shell::
+
+   $ tar -xzf sysroot-v0.40.tar.gz
+   $ arm-none-linux-gnueabihf-gcc --sysroot="$PWD/staging" \
+       -o pluto_stream ad9361-iiostream.c -pthread -liio -lm
+
+Use the
+:git-libiio:`ad9361-iiostream.c example <da72b6193911e8fc242422bea5bef90e23c3577d:examples/ad9361-iiostream.c>`
+from the libiio revision used by v0.40. The executable can then be copied to
+the device as shown in the section below.
+
+Legacy example for PlutoSDR v0.30
+----------------------------------
+
+The toolchain and sysroot in the following example are for v0.30 only. For
+other firmware versions, match the toolchain and sysroot to the firmware
+running on your device.
 
 Prerequisites:
 
@@ -45,8 +76,8 @@ will use v0.30 of the firmware, which is assumed running on the PlutoSDR. If
 you change the firmware you will likely have to recompile your applications
 since the compiler or libraries running on the Pluto can change over time.
 
-Set up your Linux Host
------------------------
+Set up your Linux host
+~~~~~~~~~~~~~~~~~~~~~~
 
 #. Make sure to use either the AMD Xilinx or the Linaro toolchain (you only
    need one)
@@ -56,16 +87,16 @@ Set up your Linux Host
 
       .. shell::
 
-         tcollins@winston: source /opt/Xilinx/Vivado/2018.2/settings64.sh
+         $ source /opt/Xilinx/Vivado/2018.2/settings64.sh
 
    #. Grab the Linaro toolchain, unpack it, and add it to the path:
 
       .. shell::
 
-         tcollins@winston: cd /usr/local/bin
-         tcollins@winston: sudo wget http://releases.linaro.org/components/toolchain/binaries/7.2-2017.11/arm-linux-gnueabihf/gcc-linaro-7.2.1-2017.11-i686_arm-linux-gnueabihf.tar.xz
-         tcollins@winston: sudo tar -xf gcc-linaro-7.2.1-2017.11-i686_arm-linux-gnueabihf.tar.xz
-         tcollins@winston: export PATH=$PATH:/usr/local/bin/gcc-linaro-7.2.1-2017.11-i686_arm-linux-gnueabihf/bin
+         $ cd /usr/local/bin
+         $ sudo wget http://releases.linaro.org/components/toolchain/binaries/7.2-2017.11/arm-linux-gnueabihf/gcc-linaro-7.2.1-2017.11-i686_arm-linux-gnueabihf.tar.xz
+         $ sudo tar -xf gcc-linaro-7.2.1-2017.11-i686_arm-linux-gnueabihf.tar.xz
+         $ export PATH=$PATH:/usr/local/bin/gcc-linaro-7.2.1-2017.11-i686_arm-linux-gnueabihf/bin
 
 #. Make sure the compiler is in your path:
 
@@ -105,8 +136,8 @@ Set up your Linux Host
 
       tcollins@winston: arm-linux-gnueabihf-gcc -mfloat-abi=hard --sysroot=$HOME/pluto-0.30.sysroot -std=gnu99 -g -o pluto_stream ad9361-iiostream.c -lpthread -liio -lm -Wall -Wextra
 
-Using the Linaro Toolchain on ARM hosts
------------------------------------------
+Using the Linaro toolchain on ARM hosts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This is a little easier, since the compiler is already for ARM. You can follow
 the instructions for the i686 devices, but do not install a different
@@ -123,7 +154,7 @@ Copy the executable to PlutoSDR:
 
 .. shell::
 
-   tcollins@winston: scp pluto_stream root@192.168.2.1:/tmp/
+   tcollins@winston: scp -O pluto_stream root@192.168.2.1:/tmp/
 
 Run the app:
 
@@ -160,8 +191,7 @@ like this in a Makefile project (with the appropriate path changes):
 
 .. code:: makefile
 
-   SYSROOT = /home/rgetz/github/pluto/staging/
-   PKG_CONFIG_PATH=${SYSROOT}/usr/lib/pkgconfig
-   CC=arm-linux-gnueabihf-gcc
-   CFLAGS += --sysroot=${SYSROOT}
-   LIBS += --sysroot=${SYSROOT}
+   SYSROOT = /path/to/staging
+   CC = arm-none-linux-gnueabihf-gcc
+   CFLAGS += --sysroot=$(SYSROOT)
+   LDFLAGS += --sysroot=$(SYSROOT)

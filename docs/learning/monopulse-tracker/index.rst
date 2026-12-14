@@ -177,7 +177,7 @@ SD Card Configuration
   :external+kuiper:ref:`hardware-configuration-raspberry-pi`.
 
 - Lastly, for the :adi:`ADALM-PLUTO <adalm-pluto>`, the firmware should be
-  updated, as described at :ref:`pluto-m2k firmware`.
+  updated, as described at :ref:`pluto firmware`.
   The demo transmits at 5.4 GHz, which is outside of the default tuning range
   of the ADALM-PLUTO (325 MHz to 3.8 GHz), so the device must be configured in
   AD9364 mode, as described at :ref:`pluto users customizing`.

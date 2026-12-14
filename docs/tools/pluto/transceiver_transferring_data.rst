@@ -4,7 +4,7 @@ Controlling the transceiver and transferring data
 =================================================
 
 PlutoSDR runs `Linux <https://en.wikipedia.org/wiki/Linux>`__.
-The :ref:`device drivers <pluto-m2k drivers>` allowing you to control the
+The :ref:`device drivers <pluto drivers>` allowing you to control the
 transceiver and capture samples are therefore part of to the Linux Industrial IO
 (IIO) framework. IIO is a kernel subsystem for analog to digital or digital to
 analog converters and related hardware. IIO communicates with user space via

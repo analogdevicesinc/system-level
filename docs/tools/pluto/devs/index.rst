@@ -49,8 +49,7 @@ Content
    #. :adi:`ADM1177` Digital Power Monitor Linux Driver
    #. etc.
 
-#. Building the Firmware image from source
-
+#. :ref:`pluto building_the_image`
 
 #. :ref:`Controlling GPIOs <pluto devs controlling_gpios>`
 #. Accessing the AD9363 inside Pluto from userspace
@@ -59,9 +58,9 @@ Content
    #. :external+linux:ref:`ad9361`
 
 #. :ref:`Connecting the Pluto to the Internet <pluto devs port_forwarding>`
-#. :ref:`Using U-Boot's DFU modes <pluto-m2k firmware dfu_update>`
+#. :ref:`Using U-Boot's DFU modes <pluto dfu>`
 #. :ref:`Boot magic explained <pluto devs booting>`
-#. :ref:`Reboot Modes <pluto-m2k reboot>`
+#. :ref:`Reboot Modes <pluto reboot>`
 
 .. toctree::
    :hidden:

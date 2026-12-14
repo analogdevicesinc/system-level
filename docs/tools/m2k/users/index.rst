@@ -30,11 +30,11 @@ Contents
 #. :dokuwiki:`Quick Start <university/tools/m2k/users/quick_start>`
 #. Intro to the Software. Installing Device Drivers on:
 
-   #. :ref:`Windows <pluto-m2k drivers windows>`
-   #. :ref:`Linux <pluto-m2k drivers linux>`
-   #. :ref:`MAC <pluto-m2k drivers osx>`
+   #. :ref:`Windows <m2k drivers windows>`
+   #. :ref:`Linux <m2k drivers linux>`
+   #. :ref:`MAC <m2k drivers osx>`
 
-#. Upgrading the the ADALM2000 :ref:`Firmware <pluto-m2k firmware>`
+#. Upgrading the the ADALM2000 :ref:`Firmware <m2k firmware>`
 #. Common customization:
 
    #. :ref:`Multiple devices <pluto users customizing>`

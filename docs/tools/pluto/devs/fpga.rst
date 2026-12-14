@@ -98,10 +98,11 @@ JTAG bootstrap zip part of each release. To do so perform the following:
 
 #. Plug in JTAG as documented above into Pluto and verify you can connect with
    Vivado
-#. Download the JTAG bootstrap zip from the firmware release page
-   (``plutosdr-jtag-bootstrap-<Firmware Version>.zip``)
-#. Unzip the zip then source the ``run.tcl`` inside with ``xmd`` from the
-   AMD Xilinx tools (``xmd -tcl run.tcl``). We are done with JTAG now
+#. Download the PlutoSDR JTAG recovery archive from
+   :ref:`pluto firmware downloads` and extract it.
+#. From the extracted directory, run ``xsdb run-xsdb.tcl`` with the AMD tools
+   on your PATH. For older archives that contain only ``run.tcl``, use
+   ``xmd -tcl run.tcl`` with a tool version that provides XMD.
 #. Next plugin a USB cable to the UART port of the ADALM-UARTJTAG connector and
    open a serial session (Putty or screen or ...)
 #. At this point you should have access to the u-boot menu. Directly from
@@ -110,4 +111,4 @@ JTAG bootstrap zip part of each release. To do so perform the following:
 #. Now plugin PlutoSDR's data USB port to your PC and it should appear as a DFU
    device
 #. Flash the firmware as usual with the :ref:`DFU utils as documented here
-   <pluto-m2k firmware dfu_update>`
+   <pluto dfu>`

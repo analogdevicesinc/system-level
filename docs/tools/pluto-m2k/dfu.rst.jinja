@@ -1,0 +1,416 @@
+
+`USB Device Firmware Upgrade <https://en.wikipedia.org/wiki/USB#Device_Firmware_Upgrade>`__ (DFU)
+is an official USB device class specification of the USB Implementers Forum. It
+specifies a vendor and device independent way of updating the firmware of a USB
+device. The concept is to have only one vendor-independent update tool as part
+of the operating system, which can then (given a particular firmware image) be
+downloaded into the device. During the firmware upgrade operation (when the
+{{ short }} is in "DFU" mode), the device changes its operating mode (it's no
+longer an SDR or an instrument, no longer uses it's standard PID/VID, but
+becomes a flash programmer).
+
+This should only be necessary to recover your device if something accidentally
+happened during a firmware update (like having loose USB plugs, or bad USB
+cables, which cause a power cycle during a normal firmware update.)
+
+Entering DFU mode
+-----------------
+
+How to manually enter DFU mode?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In general, the preferred firmware upgrade is via the mass storage device. There
+are 3 ways to enter the DFU mode manually:
+
+#. **Press the device button** with a toothpick, paper-clip or similar and then
+   apply power by plugging in the USB cable.
+#. From the device linux console type **device_reboot sf**. There are three ways
+   to access the linux console:
+
+   #. The USB console USB CDC ACM aka. ttyACM0 using putty, minicom, tera Term,
+      etc.
+   #. The UART console using :ref:`ADALM-JTAGUART <uartjtag>`.
+   #. The network console using ssh/slogin.
+
+#. Directly from u-boot serial console type: **run dfu_sf**. Access to the uboot
+   command console is only available using
+   :ref:`ADALM-JTAGUART <uartjtag>`
+
+When does the device automatically enter DFU mode?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The device enters DFU mode in case booting the multi component FIT image
+(Flattened Image Tree) fails. This may happen due to checksum failure caused by
+a corrupted previous firmware update.
+
+How can I check if the device is in DFU mode?
+---------------------------------------------
+
+When the device is in DFU mode, the **DONE LED** is **OFF**, while **LED1** is
+constantly **ON**. The device switches its USB PID to 0x{{ dfu_pid | upper }}.
+
+Windows
+~~~~~~~
+
+Check with Device Manager, and see if the DFU mode shows up.
+
+.. image:: /tools/pluto-m2k/device_manager_dfu.png
+   :width: 200px
+
+on Linux
+~~~~~~~~
+
+``0456`` is the Analog Devices Vendor ID (VID), by using using ``lsusb``, you
+can check the mode. In normal use mode, the {{ short }} shows up as Product ID
+(PID) {{ pid }}:
+
+.. shell::
+
+   $ lsusb | grep 0456
+    Bus 003 Device 008: ID 0456:{{ pid }} Analog Devices, Inc.
+
+And in DFU mode:
+
+.. shell::
+
+   $ lsusb | grep 0456
+    Bus 003 Device 009: ID 0456:{{ dfu_pid }} Analog Devices, Inc.
+
+On MAC
+~~~~~~
+
+Check on
+
+.. image:: /tools/pluto-m2k/dfumode_osx.png
+   :width: 300px
+
+Update using DFU mode
+---------------------
+
+How to update the firmware using DFU mode? How to rewrite the default uboot
+environment?
+
+Windows
+~~~~~~~
+
+The PlutoSDR/M2K driver package bundles also a dfu utility. There is a windows
+command console batch script called
+:git-plutosdr_scripts:`UPDATE.BAT <raw+master:UPDATE.BAT>`
+which eases the update procedure.
+
+#. Download and save
+   :git-plutosdr_scripts:`UPDATE.BAT <raw+master:UPDATE.BAT>`
+#. Download and extract the
+   :ref:`firmware ZIP <{{ id }} firmware downloads>`.
+
+#. Open a windows command prompt
+#. Execute UPDATE.BAT with the path to the ``{{ target }}.dfu`` file. (In case
+   you need to rewrite the default uboot environment the use the uboot-env.dfu
+   file)
+#. Wait for the script to complete
+
+.. shell:: ps1
+
+   /c/tmp
+   $ UPDATE.BAT c:\tmp\{{ target }}.dfu
+    dfu-util 0.9
+
+    Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+    Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+    This program is Free Software and has ABSOLUTELY NO WARRANTY
+    Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+    Opening DFU capable USB device...
+    ID 0456:b674
+    Run-time device DFU version 0110
+    Claiming USB DFU Interface...
+    Setting Alternate Setting #1 ...
+    Determining device status: state = dfuIDLE, status = 0
+    dfuIDLE, continuing
+    DFU mode device DFU version 0110
+    Device returned transfer size 4096
+    Copying data from PC to DFU device
+    Download        [=========================] 100%      8694467 bytes
+    Download done.
+    state(7) = dfuMANIFEST, status(0) = No error condition is present
+    state(2) = dfuIDLE, status(0) = No error condition is present
+    Done!
+
+   $
+
+Linux
+~~~~~
+
+.. shell::
+
+   $ sudo dfu-util -a firmware.dfu -D {{ target }}.dfu
+
+``{{ target }}.dfu`` is the firmware file in DFU format.
+
+OSX
+~~~
+
+``dfu-util`` does not come with a default OSX install. You can install it with
+brew as:
+
+.. shell::
+
+   $ brew install dfu-util
+
+Updating the firmware is the same as Linux:
+
+.. shell::
+
+   $ dfu-util -a firmware.dfu -D {{ target }}.dfu
+
+``{{ target }}.dfu`` is the firmware file in DFU format.
+
+Debugging DFU
+-------------
+
+If those instructions didn't help - you might get here. Hopefully this will help
+describe things.
+
+The first thing to try is to make sure the {{ short }} is actually in
+DFU mode. This is accomplished by asking the dfu utilities to list any devices
+that it finds, their configuration, interface and altsetting.
+
+These examples were captured on a PlutoSDR{% if id != 'pluto' %}; on the {{ short }}, the product ID is ``{{ dfu_pid }}``{% endif %}.
+
+These examples use Linux. On Windows, the PlutoSDR-M2K driver package
+installs ``dfu-util``, but not on your PATH. Run it from the install directory,
+without ``sudo``:
+
+.. shell:: ps1
+
+   /c/
+   $ cd 'c:\Program Files\Analog Devices\PlutoSDR-M2K'
+   $ dfu-util.exe -l
+    dfu-util 0.9
+
+    Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+    Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+    This program is Free Software and has ABSOLUTELY NO WARRANTY
+    Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+    Found DFU: [0456:b674] ver=0221, devnum=7, cfg=1, intf=0, path="1-1", alt=4, name="spare.dfu", serial="UNKNOWN"
+    Found DFU: [0456:b674] ver=0221, devnum=7, cfg=1, intf=0, path="1-1", alt=3, name="uboot-env.dfu", serial="UNKNOWN"
+    Found DFU: [0456:b674] ver=0221, devnum=7, cfg=1, intf=0, path="1-1", alt=2, name="uboot-extra-env.dfu", serial="UNKNOWN"
+    Found DFU: [0456:b674] ver=0221, devnum=7, cfg=1, intf=0, path="1-1", alt=1, name="firmware.dfu", serial="UNKNOWN"
+    Found DFU: [0456:b674] ver=0221, devnum=7, cfg=1, intf=0, path="1-1", alt=0, name="boot.dfu", serial="UNKNOWN"
+
+Here it found one device, with 5 "partitions" in the flash map.
+
+.. shell::
+
+   $ sudo dfu-util --list
+    [sudo] password for rgetz:
+    dfu-util 0.9
+
+    Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+    Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+    This program is Free Software and has ABSOLUTELY NO WARRANTY
+    Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+    Found DFU: [0456:b674] ver=0221, devnum=104, cfg=1, intf=0, path="3-1.6.6", alt=4, name="spare.dfu", serial="UNKNOWN"
+    Found DFU: [0456:b674] ver=0221, devnum=104, cfg=1, intf=0, path="3-1.6.6", alt=3, name="uboot-env.dfu", serial="UNKNOWN"
+    Found DFU: [0456:b674] ver=0221, devnum=104, cfg=1, intf=0, path="3-1.6.6", alt=2, name="uboot-extra-env.dfu", serial="UNKNOWN"
+    Found DFU: [0456:b674] ver=0221, devnum=104, cfg=1, intf=0, path="3-1.6.6", alt=1, name="firmware.dfu", serial="UNKNOWN"
+    Found DFU: [0456:b674] ver=0221, devnum=104, cfg=1, intf=0, path="3-1.6.6", alt=0, name="boot.dfu", serial="UNKNOWN"
+
+If this doesn't show up, try again. ``dfu-utils`` is known to work better the
+2nd time.
+
+When the system boots, it follows this basic process:
+
+#. the U-Boot (``boot`` section) will load,
+#. U-Boot will load it's environment (both the ``uboot-env`` and
+   ``uboot-extra-env`` sections),
+#. U-Boot will then use that to load the kernel and ramfs (the ``firmware``
+   section).
+
+.. note::
+
+   **dfu-util** - a short dfu primer
+   `DFU <http://dfu-util.sourceforge.net/dfu-util.1.html>`__ has lots of options,
+   the ones to remember are:
+
+   - ``-l`` List the currently attached DFU capable USB devices
+   - ``-a <altsetting>`` Specify the Altseting of the DFU Interface
+   - ``-D <file`` Write firmware from <file> into device
+   - ``-U <file>`` Read firmware from device into <file>
+   - ``-R`` Issue USB reset signalling after upload or download has finished.
+
+   The file releases always include:
+
+   - ``boot.dfu``
+   - ``{{ target }}.dfu``
+   - ``uboot-env.dfu``
+
+And corruption of those sections can cause problems in the booting process. In
+order, try writing the:
+
+#. firmware section:
+
+   .. shell::
+
+      $ sudo dfu-util -a firmware.dfu -D ./{{ target }}.dfu
+       dfu-util 0.9
+
+       Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+       Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+       This program is Free Software and has ABSOLUTELY NO WARRANTY
+       Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+       Match vendor ID from file: 0456
+       Match product ID from file: b673
+       Opening DFU capable USB device...
+       ID 0456:b674
+       Run-time device DFU version 0110
+       Claiming USB DFU Interface...
+       Setting Alternate Setting #1 ...
+       Determining device status: state = dfuIDLE, status = 0
+       dfuIDLE, continuing
+       DFU mode device DFU version 0110
+       Device returned transfer size 4096
+       Copying data from PC to DFU device
+       Download    [=========================] 100%     10623523 bytes
+       Download done.
+       state(7) = dfuMANIFEST, status(0) = No error condition is present
+       state(2) = dfuIDLE, status(0) = No error condition is present
+       Done!
+
+#. The U-Boot section:
+
+   .. shell::
+
+      $ sudo dfu-util -a boot.dfu -D ./boot.dfu
+       dfu-util 0.9
+
+       Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+       Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+       This program is Free Software and has ABSOLUTELY NO WARRANTY
+       Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+       Match vendor ID from file: 0456
+       Match product ID from file: b673
+       Opening DFU capable USB device...
+       ID 0456:b674
+       Run-time device DFU version 0110
+       Claiming USB DFU Interface...
+       Setting Alternate Setting #0 ...
+       Determining device status: state = dfuIDLE, status = 0
+       dfuIDLE, continuing
+       DFU mode device DFU version 0110
+       Device returned transfer size 4096
+       Copying data from PC to DFU device
+       Download    [=========================] 100%       469388 bytes
+       Download done.
+       state(7) = dfuMANIFEST, status(0) = No error condition is present
+       state(2) = dfuIDLE, status(0) = No error condition is present
+       Done!
+
+#. the U-Boot environment :
+
+   .. shell::
+
+      $ sudo dfu-util -a uboot-env.dfu -D ./uboot-env.dfu
+       dfu-util 0.9
+
+       Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+       Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+       This program is Free Software and has ABSOLUTELY NO WARRANTY
+       Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+       Match vendor ID from file: 0456
+       Match product ID from file: b673
+       Opening DFU capable USB device...
+       ID 0456:b674
+       Run-time device DFU version 0110
+       Claiming USB DFU Interface...
+       Setting Alternate Setting #3 ...
+       Determining device status: state = dfuIDLE, status = 0
+       dfuIDLE, continuing
+       DFU mode device DFU version 0110
+       Device returned transfer size 4096
+       Copying data from PC to DFU device
+       Download    [=========================] 100%       131072 bytes
+       Download done.
+       state(7) = dfuMANIFEST, status(0) = No error condition is present
+       state(2) = dfuIDLE, status(0) = No error condition is present
+       Done!
+
+#. the ``uboot-extra-env.dfu``. This is rarely needed to be changed. This is
+   where things like factory calibration and ppm offset are stored. A good idea
+   is just to check it:
+
+   .. shell::
+
+      $ sudo dfu-util -a uboot-extra-env.dfu -U ./uboot-extra-env.dfu
+       dfu-util 0.9
+
+       Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+       Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+       This program is Free Software and has ABSOLUTELY NO WARRANTY
+       Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+       Opening DFU capable USB device...
+       ID 0456:b674
+       Run-time device DFU version 0110
+       Claiming USB DFU Interface...
+       Setting Alternate Setting #2 ...
+       Determining device status: state = dfuIDLE, status = 0
+       dfuIDLE, continuing
+       DFU mode device DFU version 0110
+       Device returned transfer size 4096
+       Copying data from DFU device to PC
+       Upload  [=========================] 100%         4096 bytes
+       Upload done.
+
+   This will upload things from the device to your PC. It can be checked with
+   ``hexdump``.
+
+   .. shell::
+
+      ~/Downloads/pluto2
+      $ hexdump -C ./uboot-extra-env.dfu
+       00000000  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+
+       00001000
+
+   Here we can see this is blank (all ``0xFF``), meaning that no custom
+   calibration data is currently used on this device. This is common for early
+   models. If you need to clear it, just make a file that starts with ``0xFF``,
+   and write it. Note that this section of flash is protected. Therefore, the
+   flash must be unlocked if you want to overwrite this partition. The U-Boot
+   environment sections are protected with a CRC32, so if something has become
+   corrupt, it will be skipped. Even if this partition is bad and CRC32 passes,
+   only the xo_correction is used and itself will fail gracefully if wrong
+   values provided.
+
+#. The last time your access things, you can tell the device to reset with the
+   ``-R`` option.
+
+   .. shell::
+
+      $ sudo dfu-util -R -a uboot-extra-env.dfu -U ./uboot-extra-env.dfu
+       dfu-util 0.9
+
+       Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+       Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+       This program is Free Software and has ABSOLUTELY NO WARRANTY
+       Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+       Opening DFU capable USB device...
+       ID 0456:b674
+       Run-time device DFU version 0110
+       Claiming USB DFU Interface...
+       Setting Alternate Setting #2 ...
+       Determining device status: state = dfuIDLE, status = 0
+       dfuIDLE, continuing
+       DFU mode device DFU version 0110
+       Device returned transfer size 4096
+       Copying data from DFU device to PC
+       Upload  [=========================] 100%         4096 bytes
+       Upload done.
+       Resetting USB to switch back to runtime mode

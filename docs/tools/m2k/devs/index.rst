@@ -64,9 +64,9 @@ Content
 
 #. Building the Firmware image from source
 
-   #. :ref:`pluto-m2k obtaining_the_sources`
-   #. :ref:`pluto-m2k building_the_image`
+   #. :ref:`m2k obtaining_the_sources`
+   #. :ref:`m2k building_the_image`
 
-#. :ref:`pluto-m2k usb_otg_host`
-#. :ref:`pluto-m2k firmware dfu_update`
-#. :ref:`pluto-m2k reboot`
+#. :ref:`m2k usb_otg_host`
+#. :ref:`m2k dfu`
+#. :ref:`m2k reboot`

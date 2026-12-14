@@ -13,7 +13,14 @@ ADALM2000
 
    intro
    users/index
+   drivers
+   firmware
+   dfu
+   usb_otg_host
    devs/index
+   obtaining_the_sources
+   building_the_image
+   reboot
    matlab
    labview
    help_support
@@ -46,6 +53,8 @@ performance instrumentation:
 -  Digital Bus Analyzers (SPI, I²C, UART, Parallel)
 -  Two programmable power supplies (0…+5V , 0…-5V)
 
+To update the firmware, see :ref:`m2k firmware`.
+
 Introduction
 ------------
 
@@ -70,7 +79,7 @@ want to go any deeper into the stack. There are 3 main categories of users:
       PC, but do not need to modify the ADALM2000 firmware or need to know the
       details on the ADALM2000's inner workings
    -  Use :dokuwiki:`scopy's scripting ability </m2k/scopy/scripting-guide>`.
-      Write scripts in javascript and then call scopy via the command line.
+      Write scripts in JavaScript and then call Scopy via the command line.
    -  Use :ref:`libm2k` to write
       C++/C#/Python applications that capture and generate data from the host
       PC.

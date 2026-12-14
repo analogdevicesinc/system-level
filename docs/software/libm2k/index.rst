@@ -53,13 +53,13 @@ Windows
 ~~~~~~~
 
 Instructions to install Windows drivers can be found
-at :ref:`pluto-m2k drivers windows`.
+at :ref:`m2k drivers windows`.
 
 Mac OS X
 ~~~~~~~~
 
 Instructions to install Mac OS X drivers can be found
-at :ref:`pluto-m2k drivers osx`.
+at :ref:`m2k drivers osx`.
 
 How to install it?
 ------------------
