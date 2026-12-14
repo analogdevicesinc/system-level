@@ -24,10 +24,11 @@ Click on the Firmware (or Version) button:
 ```  
 
 
-If you are able to do so, upgrade the firmware version by visiting:
-- {ref}`Firmware Update <pluto-m2k firmware>`  
- 
-Click on **"Latest ADALM-PLUTO (PlutoSDR) Release"** and download the **"plutosdr-fw-v0.xx.zip"** file.  At the time of this guide, that release was 0.39.  Copy "pluto.frm" to the PlutoSDR USB drive.  This is the only file necessary for a firmware upgrade, however, copying all 5 of the files can sometimes resolve a rare issues with Pluto setup.  And it doesn't hurt anything--so I normally just copy all the files.  
+Download the **ADALM-PLUTO (PlutoSDR)** firmware ZIP from
+{ref}`pluto firmware downloads` and extract it. Follow the
+{ref}`mass storage update instructions <pluto firmware mass-storage-update>`
+to copy the required `.frm` files to the PlutoSDR USB drive. The `.dfu` files
+are for DFU mode, not for copying to the USB drive.
 
 ```{image} resources/firmware_copy.svg
 :width: 500px
@@ -35,32 +36,36 @@ Click on **"Latest ADALM-PLUTO (PlutoSDR) Release"** and download the **"plutosd
 ```  
 
 
-After copying the file(s), you **MUST** do a software eject of Pluto.  For Windows systems, just right click on PlutoSDR and select "Eject":
+After copying the files, eject the PlutoSDR drive without unplugging the
+device. On Windows, right-click the drive and select **Eject**:
 
 ```{image} resources/firmware_eject.svg
 :width: 500px
 :align: center
 ```  
 
-Pluto's blue LED will rapidly flash whilst it updates(less the 2 minutes).  When it is complete, PlutoSDR will again appear as a mounted USB drive.  It is **VERY IMPORTANT** that you do not interrupt this process.  DO NOT unplug PlutoSDR while this firmware upgrade is occurring.  If this should happen, and Pluto becomes unresponsive, follow the {ref}`DFU Update Procedure <pluto-m2k firmware dfu_update>` to attempt to recover the PlutoSDR.
-
-
 ```{warning}
- Once PlutoSDR has begun the firmware upgrade and its blue LED is flashing rapidly **do not disconnect Pluto!**  Instead, wait patiently (less the 2 minutes) for the upgrade process to finish.  You will know it is finished because Pluto will appear as a USB drive and the blue LED will flash slowly (not rapidly).  
+Do not disconnect PlutoSDR while the blue LED is flashing rapidly. The update
+is complete when the USB drive reappears and the LED returns to a slow blink.
 ```
 
-If you have made any "hacks" to Pluto -- such as frequency expansion or enabling the second channels, you will likely have to redo those hacks after a firmware upgrade (particularly if you copied all the files, instead of just pluto.frm). 
+If an interrupted update leaves the device unresponsive, follow the
+{ref}`DFU update procedure <pluto firmware dfu>`. After an update
+that includes `boot.frm`, you may need to reapply any changes you made to the
+U-Boot environment.
 
-Variations of this procedure exist for other operating systems (i.e. Linux).  See {ref}`these instructions <pluto-m2k firmware linux>` for instructions. Additionally, if you have a computer that does not allow writing to a USB drive, you can instead update Pluto over the network.  Follow the instructions {ref}`here <pluto-m2k firmware network-update>`.  
+For Linux steps, see the {ref}`USB update instructions <pluto firmware mass-storage-update>`.
+If your computer does not allow writing to a USB drive, you can
+{ref}`update PlutoSDR over the network <pluto firmware network-update>`.
 
 You can now head straight over to the {ref}`Software <pluto software software_section>` section. 
 
 ## Further Reading
 
-- {ref}`Complete Firmware Upgrade Instructions <pluto-m2k firmware>`
-- {ref}`Building the Firmware <pluto-m2k building_the_image>`
-- {ref}`Build Sources <pluto-m2k obtaining_the_sources>`
-- {ref}`Rebooting <pluto-m2k reboot>`
+- {ref}`Complete Firmware Upgrade Instructions <pluto firmware>`
+- {ref}`Building the Firmware <pluto building_the_image>`
+- {ref}`Build Sources <pluto obtaining_the_sources>`
+- {ref}`Rebooting <pluto reboot>`
 
 
 

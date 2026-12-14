@@ -19,7 +19,7 @@ necessary libraries and classes to interface with M2K. The installer packages
 the dependent libraries libiio, libm2k, and the MATLAB bindings so they do not
 need to be installed externally.
 The only requirement is the
-:ref:`M2K driver <pluto-m2k drivers windows>`.
+:ref:`M2K driver <m2k drivers windows>`.
 For manual build see :ref:`m2k matlab build`.
 
 After installation of the driver and the MLTBX file, you will have access to the

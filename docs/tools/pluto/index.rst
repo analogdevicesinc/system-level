@@ -70,6 +70,8 @@ use the ADALM-PLUTO.
 
 #. :ref:`Quick Start <pluto users quick_start>`
 
+#. :ref:`Firmware update <pluto firmware>`
+
 #. :ref:`Hardware User Guide <pluto hacking hardware>`
 
 #. :ref:`PlutoSDR Users & students <pluto users>`

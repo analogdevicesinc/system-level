@@ -1,0 +1,166 @@
+This guide updates the {{ name }} to firmware {{ version }}.
+
+.. _{{ id }} firmware downloads:
+
+Downloads
+---------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Download
+     - Use
+   * - :{{ git }}:`{{ zip }}-fw-{{ version }}.zip <releases/download/{{ version }}/{{ zip }}-fw-{{ version }}.zip+>`
+     - Firmware update, used in the steps below.
+   * - :{{ git }}:`{{ zip }}-jtag-bootstrap-{{ version }}.zip <releases/download/{{ version }}/{{ zip }}-jtag-bootstrap-{{ version }}.zip+>`
+     - JTAG recovery.
+   * - :{{ git }}:`sysroot-{{ version }}.tar.gz <releases/download/{{ version }}/sysroot-{{ version }}.tar.gz+>`
+     - Cross-compiling applications.
+   * - :{{ git }}:`system_top.xsa <releases/download/{{ version }}/system_top.xsa+>`
+     - Vivado hardware export.
+
+See the :{{ git }}:`{{ version }} release notes <releases/tag/{{ version }}+>`
+for changes, and the :{{ git }}:`latest release <releases/latest+>` for newer
+versions. To be notified of new releases, *Watch* the
+:{{ git }}:`{{ repo }} <+>` repository on GitHub and select *Releases*.
+
+.. _{{ id }} firmware version:
+
+Check the installed version
+---------------------------
+
+Open ``info.html`` on the ``{{ drive }}`` USB drive, or run:
+
+.. shell::
+
+   $ iio_attr -a -C fw_version
+    Using auto-detected IIO context at URI "usb:1.5.5"
+    fw_version: {{ version }}
+
+.. _{{ id }} firmware mass-storage-update:
+
+Update over USB
+---------------
+
+.. important::
+
+   Only load firmware from trusted sources, such as the release above.
+
+#. Connect the {{ short }} to your computer{% if usb_port %} through
+   {{ usb_port }}{% endif %}. A USB drive named ``{{ drive }}`` appears.
+#. Extract the firmware ZIP and copy ``{{ target }}.frm`` to the drive.
+{%- if boot_frm_rev %} On {{ boot_frm_rev }}, also copy ``boot.frm``.{% endif %}
+   Alternatively, copy the ZIP itself: the device extracts and applies every
+   ``.frm`` file in it, including ``boot.frm``.
+#. Eject the drive without unplugging the device:
+
+   * Windows: in File Explorer, right-click the drive and select **Eject**.
+   * macOS: click the eject icon next to the drive in Finder.
+   * Linux: eject the whole disk, not the partition:
+
+     .. shell::
+
+        $ findmnt -no SOURCE /media/$USER/{{ drive }}
+         /dev/sdb1
+        $ sudo eject /dev/sdb
+
+#. Wait while LED1 blinks rapidly. The update is complete when the
+   ``{{ drive }}`` drive reappears.
+
+.. caution::
+
+   Do not disconnect the device during the update. If it no longer boots,
+   :ref:`recover it with DFU <{{ id }} firmware dfu>`. Updating ``boot.frm``
+   restores the default U-Boot environment, so note any custom settings first.
+
+.. _{{ id }} firmware network-update:
+
+Update over the network
+-----------------------
+
+Firmware {{ network_since }} and later can be updated over SSH, without the USB
+drive. This updates ``{{ target }}.frm`` only, not ``boot.frm``. The default
+address is ``192.168.2.1`` and the ``root`` password is ``analog``:
+
+.. shell::
+
+   $ scp -O {{ target }}.frm root@192.168.2.1:/tmp/
+   $ ssh root@192.168.2.1 update_frm.sh /tmp/{{ target }}.frm
+    Done
+   $ ssh root@192.168.2.1 reboot
+
+Keep the device powered until the script reports ``Done``.
+
+.. _{{ id }} firmware dfu:
+
+Recover with DFU
+----------------
+
+If an interrupted update leaves the device unable to boot,
+:ref:`enter DFU mode <{{ id }} dfu>` and write the DFU image
+from the same ZIP:
+
+.. shell::
+
+   $ sudo dfu-util -a firmware.dfu -D {{ target }}.dfu -R
+
+See :ref:`{{ id }} dfu` for Windows and for restoring the bootloader.
+
+.. _{{ id }} firmware zip-contents:
+
+Firmware ZIP contents
+---------------------
+
+Each ZIP contains the FPGA bitstream, Linux kernel, and RAM-based root
+filesystem packaged for both USB mass storage and DFU updates.
+
+.. list-table::
+   :header-rows: 1
+
+   * - File
+     - Purpose
+   * - ``{{ target }}.frm``
+     - Device firmware for a USB mass storage update.
+   * - ``{{ target }}.dfu``
+     - Device firmware for a :ref:`DFU update <{{ id }} dfu>`.
+   * - ``boot.frm``
+     - First-stage bootloader (FSBL), U-Boot, and its default environment,
+       packaged for a USB mass storage update.
+   * - ``boot.dfu``
+     - FSBL and U-Boot packaged for a DFU update.
+   * - ``uboot-env.dfu``
+     - Default U-Boot environment for DFU.
+{% if id == 'm2k' %}   * - ``mtd2.dfu``
+     - Calibration partition image for DFU; not used for a routine update.
+{% endif %}
+.. _{{ id }} firmware components:
+
+Firmware components
+-------------------
+
+{{ short }} {{ version }} uses the following software and tools:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component
+     - Version
+   * - Linux kernel
+     - 6.12.77 (``xlnx/release/v6.12.y-2026r1``)
+   * - Buildroot
+     - 2026.02 (``adi-2026.02-y``)
+   * - U-Boot
+     - 2025.01 (``adi-xlnx-u-boot-2025.1-y``)
+   * - FPGA design
+     - ADI HDL ``hdl_2026_r1``, built with Vivado 2025.1
+   * - Arm GNU Toolchain
+     - 14.2.Rel1 (``arm-none-linux-gnueabihf``), set up by Buildroot
+   * - libiio
+     - :git-libiio:`libiio-v0 after v0.26 <commit/da72b6193911e8fc242422bea5bef90e23c3577d+>`
+
+The root filesystem uses the ``br2-external`` tree for ADI board files and
+configuration. Compared with earlier releases, it is now separate from
+``buildroot``, the ``u-boot`` submodule replaces ``u-boot-xlnx``, and the Arm GNU
+Toolchain replaces Linaro GCC. The build also generates CycloneDX software
+bills of materials (SBOMs) in ``build/sbom/``. See
+:ref:`{{ id }} building_the_image` to build or customize these releases.

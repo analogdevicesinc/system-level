@@ -1,0 +1,16 @@
+id: pluto
+name: ADALM-PLUTO (PlutoSDR)
+short: PlutoSDR
+version: v0.40
+repo: plutosdr-fw
+git: git-plutosdr-fw
+zip: plutosdr
+target: pluto
+product: PlutoSDR (ADALM-PLUTO)
+drive: PlutoSDR
+pid: b673
+dfu_pid: b674
+udev: 53-adi-plutosdr-usb.rules
+usb_port: the middle micro-USB port
+boot_frm_rev: Rev. C
+network_since: v0.29

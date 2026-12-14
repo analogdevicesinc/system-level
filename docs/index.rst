@@ -22,7 +22,7 @@ System Level Documentation
    ----------------
 
    .. grid::
-      :columns: 4
+      :columns: 3
 
       .. card:: Reference Designs
          :ref: reference-designs
@@ -43,6 +43,16 @@ System Level Documentation
 
          Evaluation boards, embedded processors and lab tools for hardware
          development.
+
+      .. card:: Tools
+         :ref: tools
+
+         .. container:: landing-icon icon-tools
+
+            ..
+
+         Active learning modules and debug adapters, with drivers and
+         firmware.
 
       .. card:: ADC Platforms
          :ref: adc-platforms
@@ -68,7 +78,7 @@ System Level Documentation
    -------------------
 
    .. grid::
-      :columns: 4
+      :columns: 3
 
       .. card:: Kuiper
          :ref: kuiper

@@ -128,7 +128,7 @@ Simple Host
 
 The default firmware images supports a variety of USB devices including
 :ref:`mass storage devices <pluto devs usb_otg>`,
-some :ref:`Ethernet and WiFi devices <pluto-m2k usb_otg_host>`
+some :ref:`Ethernet and WiFi devices <pluto usb_otg_host>`
 (but not all, since each takes up space in the firmware).
 
 You should be able to just plug things in with a OTG adapter or cable (which

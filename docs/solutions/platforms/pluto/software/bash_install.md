@@ -9,7 +9,7 @@ You can attach a micro USB SD card reader (included in the ADALM-PLUTO box) to P
 
 {ref}`pluto devs usb_otg`
 
-{ref}`pluto-m2k usb_otg_host`
+{ref}`pluto usb_otg_host`
 
 
 

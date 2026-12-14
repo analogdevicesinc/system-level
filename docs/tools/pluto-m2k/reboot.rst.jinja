@@ -1,0 +1,56 @@
+The {{ short }} is designed to run without reboots, but software bugs happen.
+Before rebooting, note what went wrong and how to reproduce it, so you can
+file a useful bug report.
+
+From a console on the device (serial, or SSH as ``root``), ``device_reboot``
+selects how the device restarts:
+
+.. shell::
+
+   $ device_reboot
+    Usage: /usr/sbin/device_reboot {ram|sf|reset|verbose|break}
+      sf     : Reboot and enter Serial Flash DFU mode
+      ram    : Reboot and enter RAM DFU mode
+      reset  : Reboot
+      verbose: Reboot and start serial console Verbose
+      break  : Reboot and HALT in u-boot
+
+.. _{{ id }} reboot dfu-ram:
+
+Reboot to DFU-RAM
+-----------------
+
+DFU-RAM mode loads a firmware image into RAM without writing it to flash,
+which is useful to test a new build. After a power cycle, the device boots
+the firmware stored in flash again.
+
+On the development host, reboot the device into DFU-RAM mode, then load and
+start ``{{ target }}.dfu``:
+
+.. shell::
+
+   $ ssh root@192.168.2.1 device_reboot ram
+   $ sudo dfu-util -l
+    Found DFU: [0456:{{ dfu_pid }}] ver=0221, devnum=11, cfg=1, intf=0, path="1-4", alt=1, name="firmware.dfu", serial="UNKNOWN"
+    Found DFU: [0456:{{ dfu_pid }}] ver=0221, devnum=11, cfg=1, intf=0, path="1-4", alt=0, name="dummy.dfu", serial="UNKNOWN"
+   $ sudo dfu-util -d 0456:{{ pid }},0456:{{ dfu_pid }} -a firmware.dfu -D ./build/{{ target }}.dfu
+   $ sudo dfu-util -d 0456:{{ pid }},0456:{{ dfu_pid }} -a firmware.dfu -e
+{% if id == 'pluto' %}
+The :git-plutosdr_scripts:`pluto_ramboot <master:pluto_ramboot>` script runs
+these steps in one command.
+{% endif %}
+Reboot to DFU-Flash
+-------------------
+
+DFU-Flash mode writes images to flash, as described in :ref:`{{ id }} dfu`:
+
+.. shell::
+
+   $ device_reboot sf
+
+Reboot
+------
+
+.. shell::
+
+   $ reboot

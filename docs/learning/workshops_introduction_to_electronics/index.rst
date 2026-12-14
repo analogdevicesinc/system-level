@@ -201,7 +201,7 @@ By the end of this workshop, you will learn:
 
 **Pre-requisites**
 
-* :ref:`pluto-m2k firmware`
+* :ref:`m2k firmware`
 * :git-plutosdr-m2k-drivers-win:`ADALM2000 drivers installation <releases+>`
 * :git-scopy:`Install latest version of Scopy software <releases+>`
 
