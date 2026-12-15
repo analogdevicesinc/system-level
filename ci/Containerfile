@@ -12,7 +12,7 @@ RUN zypper dup -y
 RUN zypper install -y --no-recommends \
     bash ca-certificates ca-certificates-mozilla chromium coreutils curl findutils \
     fontconfig git gzip jq libicu libcairo2 make openssh openssl \
-    python313 python313-pip tar zip unzip wget xz \
+    python313 python313-pip tar zip unzip wget which xz \
     texlive-collection-latex texlive-latexmk texlive-xetex \
     texlive-booktabs texlive-caption texlive-capt-of texlive-cmap texlive-ellipse \
     texlive-enumitem texlive-eso-pic texlive-float texlive-fncychap \
