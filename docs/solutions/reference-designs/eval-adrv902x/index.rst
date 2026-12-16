@@ -89,7 +89,6 @@ Table of contents
    #. :ref:`Prerequisites <adrv902x prerequisites>` - what you need to get started
    #. :ref:`Quick start guides <adrv902x quickstart>`:
 
-      #. Using the :ref:`VCK190/Versal <adrv902x quickstart vck190>`
       #. Using the :ref:`ZCU102/Zynq UltraScale+ MP SoC <adrv902x quickstart zcu102>`
  
    #. Configure an SD Card with :external+kuiper:doc:`Kuiper <index>`

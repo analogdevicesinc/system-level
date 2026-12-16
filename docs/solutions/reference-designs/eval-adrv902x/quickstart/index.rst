@@ -10,7 +10,6 @@ to program the bitstream, run a no-OS program or boot a Linux distribution.
 
 .. toctree::
 
-   On VCK190 <vck190>
    On ZCU102 <zcu102>
 
 .. _adrv902x carriers:
@@ -33,9 +32,6 @@ connect the evaluation board:
    - - :intel:`Arria 10 SoC <content/www/us/en/products/details/fpga/arria/10.html>`
      - FMCA
      - FMCA
-   - - :xilinx:`VCK190`
-     - FMCP1
-     - FMCP1
    - - :xilinx:`VCU118`
      - FMCP
      - FMCP
@@ -59,10 +55,6 @@ The supported OS are:
      - Yes
      - Yes
      - ---
-   - - :xilinx:`VCK190`
-     - Yes
-     - Yes
-     - Yes
    - - :xilinx:`VCU118`
      - Yes
      - Yes
@@ -84,12 +76,6 @@ A10SoC + EVAL-ADRV9026/ADRV9029
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 TO BE ADDED
-
-VCK190 + EVAL-ADRV9026/ADRV9029
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. image:: ../../images/adrv9026_vck190_setup.jpg
-   :width: 800
 
 VCU118 + EVAL-ADRV9026/ADRV9029
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
