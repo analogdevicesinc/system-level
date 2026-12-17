@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520"
+     font-family="Barlow, 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <style>
+      .box   { fill: #ffffff; stroke: #003366; stroke-width: 2; rx: 8; }
+      .grp   { fill: #e8f0f8; stroke: #003366; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 10; }
+      .ttl   { font-size: 18px; font-weight: 700; fill: #003366; }
+      .txt   { font-size: 14px; fill: #1a1a1a; }
+      .small { font-size: 12px; fill: #4a4a4a; }
+      .lnk   { stroke: #003366; stroke-width: 2.5; fill: none; }
+      .lbl   { font-size: 13px; font-weight: 600; fill: #003366; }
+    </style>
+  </defs>
+
+  <!-- Laptop -->
+  <rect class="box" x="20" y="60" width="170" height="80"/>
+  <text class="ttl" x="105" y="92" text-anchor="middle">Laptop</text>
+  <text class="txt" x="105" y="115" text-anchor="middle">Scopy</text>
+  <text class="small" x="105" y="132" text-anchor="middle">waveform upload</text>
+
+  <!-- Jupiter -->
+  <rect class="box" x="20" y="240" width="170" height="130"/>
+  <text class="ttl" x="105" y="272" text-anchor="middle">Jupiter SDR</text>
+  <text class="txt" x="105" y="295" text-anchor="middle">ADRV9002</text>
+  <text class="small" x="105" y="318" text-anchor="middle">TX1A: "ADI / DATAX" text</text>
+  <text class="small" x="105" y="336" text-anchor="middle">TX2A: modulated signal</text>
+  <text class="small" x="105" y="354" text-anchor="middle">LO 2.4 GHz, 15.36 MSPS</text>
+  <path class="lnk" d="M105,140 L105,226"/><polygon fill="#003366" points="105,236 100,226 110,226"/>
+  <text class="lbl" x="115" y="195">USB-C</text>
+
+  <!-- ADRV9009-ZU11EG group -->
+  <rect class="grp" x="250" y="170" width="430" height="270"/>
+  <text class="ttl" x="465" y="198" text-anchor="middle">ADRV9009-ZU11EG RF-SOM + ADRV2CRR-FMC</text>
+  <rect class="box" x="270" y="225" width="150" height="190"/>
+  <text class="ttl" x="345" y="258" text-anchor="middle">ADRV9009</text>
+  <text class="small" x="345" y="282" text-anchor="middle">RX1A / RX2A</text>
+  <text class="small" x="345" y="300" text-anchor="middle">245.76 MSPS</text>
+  <text class="small" x="345" y="318" text-anchor="middle">LO 2.4 GHz</text>
+  <rect class="box" x="500" y="225" width="160" height="190"/>
+  <text class="ttl" x="580" y="258" text-anchor="middle">Zynq US+ FPGA</text>
+  <text class="small" x="580" y="285" text-anchor="middle">AXI JESD204</text>
+  <text class="small" x="580" y="303" text-anchor="middle">AXI DMAC</text>
+  <text class="small" x="580" y="321" text-anchor="middle">XDMA (AXI bridge)</text>
+  <text class="small" x="580" y="339" text-anchor="middle">PCIe Gen3 x8 endpoint</text>
+  <path class="lnk" d="M424,320 L486,320"/><polygon fill="#003366" points="496,320 486,325 486,315"/>
+  <text class="lbl" x="460" y="310" text-anchor="middle">JESD204B</text>
+  <path class="lnk" d="M190,305 L256,305"/><polygon fill="#003366" points="266,305 256,310 256,300"/>
+  <text class="lbl" x="228" y="295" text-anchor="middle">SMA</text>
+
+  <!-- Jetson group -->
+  <rect class="grp" x="740" y="170" width="290" height="270"/>
+  <text class="ttl" x="885" y="198" text-anchor="middle">NVIDIA Jetson AGX</text>
+  <text class="small" x="885" y="216" text-anchor="middle">Xavier / Orin, PCIe root complex</text>
+  <rect class="box" x="760" y="230" width="250" height="75"/>
+  <text class="ttl" x="885" y="258" text-anchor="middle">Host memory</text>
+  <text class="small" x="885" y="280" text-anchor="middle">Linux IIO buffers (DMA target)</text>
+  <text class="small" x="885" y="296" text-anchor="middle">libiio / pylibiio</text>
+  <rect class="box" x="760" y="335" width="250" height="85"/>
+  <text class="ttl" x="885" y="362" text-anchor="middle">GPU (CUDA, PyTorch)</text>
+  <text class="small" x="885" y="384" text-anchor="middle">FFT, spectrum, waterfall</text>
+  <text class="small" x="885" y="402" text-anchor="middle">CNN modulation classifier</text>
+  <path class="lnk" d="M885,305 L885,321"/><polygon fill="#003366" points="885,331 880,321 890,321"/>
+  <path class="lnk" d="M660,268 L746,268"/><polygon fill="#003366" points="756,268 746,273 746,263"/>
+  <text class="lbl" x="708" y="258" text-anchor="middle">PCIe</text>
+
+  <!-- Monitor -->
+  <rect class="box" x="1065" y="320" width="120" height="110"/>
+  <text class="ttl" x="1125" y="355" text-anchor="middle">Monitor</text>
+  <text class="small" x="1125" y="378" text-anchor="middle">full-screen</text>
+  <text class="small" x="1125" y="395" text-anchor="middle">GUI</text>
+  <path class="lnk" d="M1010,377 L1051,377"/><polygon fill="#003366" points="1061,377 1051,382 1051,372"/>
+  <text class="lbl" x="1033" y="365" text-anchor="middle">HDMI</text>
+
+  <text class="small" x="600" y="490" text-anchor="middle">Raw IQ samples: ADRV9009 → FPGA DMA → PCIe → Jetson memory → GPU. All signal processing runs on the GPU.</text>
+</svg>
