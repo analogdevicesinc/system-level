@@ -14,13 +14,13 @@ Integrated, Quad RF Transceiver with Observation Path.
 Overview
 -------------------------------------------------------------------------------
 
-The :adi:`EVAL-ADRV9026/ADRV9029 <EVAL-ADRV9026>`, are FMC radio cards
-designed to showcase the :adi:`ADRV9026` and :adi:`ADRV9029`, highly
-integrated, radio frequency (RF) agile transceivers offering 4 independently
-controlled transmitters, dedicated observation receiver inputs for monitoring
-each transmitter channel, 4 independently controlled receivers, integrated
-synthesizers, and digital signal processing functions providing complete
-transceiver solutions.
+The :adi:`EVAL-ADRV9022/ADRV9026/ADRV9029 <EVAL-ADRV9026>`, are FMC radio
+cards designed to showcase the :adi:`ADRV9022`, :adi:`ADRV9026` and
+:adi:`ADRV9029`, highly integrated, radio frequency (RF) agile transceivers
+offering 4 independently controlled transmitters, dedicated observation
+receiver inputs for monitoring each transmitter channel, 4 independently
+controlled receivers, integrated synthesizers, and digital signal processing
+functions providing complete transceiver solutions.
 
 The devices provide the performance demanded by cellular infrastructure
 applications, such as small cell base station radios, macro 3G/4G/5G systems,
@@ -28,7 +28,7 @@ and massive multiple in/multiple out (MIMO) base stations.
 
 Features:
 
-- Both chips feature:
+- All chips feature:
 
   - 4 differential transmitters & 4 differential receivers
   - 2 observation receivers with 2 inputs each
@@ -53,6 +53,8 @@ Features:
 Applications:
 
 - 3G/4G/5G TDD and FDD massive MIMO, macro and small cell base stations
+- Tactical communications, phased array radar and electronic warfare
+- Wireless test and measurement
 
 .. image:: ../images/eval_adrv9026.png
    :align: center
@@ -76,8 +78,8 @@ should be. If you have any questions, feel free to ask on our
 :ref:`EngineerZone forums <help-and-support>`, but before that, please make
 sure you read our documentation thoroughly.
 
-To better understand the :adi:`ADRV9026` / :adi:`ADRV9029`, we recommend to use
-the :adi:`EVAL-ADRV9026/ADRV9029 <EVAL-ADRV9026>` evaluation board.
+To better understand the :adi:`ADRV9022` / :adi:`ADRV9026` / :adi:`ADRV9029`,
+we recommend to use the :adi:`EVAL-ADRV9022/ADRV9026/ADRV9029 <EVAL-ADRV9026>` evaluation board.
 
 Table of contents
 -------------------------------------------------------------------------------
@@ -87,7 +89,6 @@ Table of contents
    #. :ref:`Prerequisites <adrv902x prerequisites>` - what you need to get started
    #. :ref:`Quick start guides <adrv902x quickstart>`:
 
-      #. Using the :ref:`VCK190/Versal <adrv902x quickstart vck190>`
       #. Using the :ref:`ZCU102/Zynq UltraScale+ MP SoC <adrv902x quickstart zcu102>`
  
    #. Configure an SD Card with :external+kuiper:doc:`Kuiper <index>`
@@ -96,10 +97,11 @@ Table of contents
 
       #. :ref:`iio-oscilloscope`
 
-#. Design with the ADRV9026/ADRV9029
+#. Design with the ADRV9022/ADRV9026/ADRV9029
 
    - :ref:`adrv902x block-diagram`
 
+     - :adi:`ADRV9022 product page <ADRV9022>`
      - :adi:`ADRV9026 product page <ADRV9026>`
      - :adi:`ADRV9029 product page <ADRV9029>`
      - :adi:`Full data sheet and chip design package <en/design-center/landing-pages/001/integrated-rf-agile-transceiver-design-resources.html>`
@@ -111,7 +113,7 @@ Table of contents
      - :ref:`GNU Radio <software gnuradio>`
      - :dokuwiki:`Transceiver Toolbox <resources/tools-software/transceiver-toolbox>`
 
-   - Resources for designing a custom ADRV9026/ADRV9029-based platform software
+   - Resources for designing a custom ADRV9022/ADRV9026/ADRV9029-based platform software
 
      #. For Linux software:
 
