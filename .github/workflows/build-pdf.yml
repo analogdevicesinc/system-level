@@ -8,10 +8,19 @@ on:
         description: Git repository, pages, or collection page
         required: true
         type: string
+      sparse:
+        description: Paths relative to the repository root
+        required: false
+        default: ""
+        type: string
   workflow_call:
     inputs:
       url:
         required: true
+        type: string
+      sparse:
+        required: false
+        default: ""
         type: string
     secrets:
       APP_CLIENT_ID:
@@ -62,18 +71,23 @@ jobs:
 
     - name: Install pip packages
       run: |
+        build_dir=$(mktemp -d "$RUNNER_TEMP/build-pdf.XXXXXX")
+        printf 'BUILD_DIR=%s\n' "$build_dir" >> "$GITHUB_ENV"
+        cd "$build_dir"
         curl -fsSL -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -o requirements.txt \
           "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref }}/docs/requirements.txt"
-        python3 -m venv ../venv
-        source ../venv/bin/activate
+        python3 -m venv venv
+        source venv/bin/activate
         python3 -m ensurepip
         pip3 install -r requirements.txt --upgrade
         pip3 install "adi-doctools[pdf]"
+        pip3 install https://github.com/analogdevicesinc/doctools/releases/download/pre-release/adi-doctools.tar.gz
 
     - name: Build PDF
       id: build
       env:
         URL: ${{ inputs.url }}
+        SPARSE: ${{ inputs.sparse }}
         REPOSITORY: ${{ steps.get-repo.outputs.repository }}
         EXPLICIT: ${{ steps.get-repo.outputs.explicit }}
         BRANCH: ${{ steps.get-repo.outputs.branch }}
@@ -81,25 +95,22 @@ jobs:
         GIT_CONFIG_KEY_0: "url.https://x-access-token:${{ steps.app-token.outputs.token || github.token }}@github.com/.insteadOf"
         GIT_CONFIG_VALUE_0: "https://github.com/"
       run: |
-        source ../venv/bin/activate
+        cd "$BUILD_DIR"
+        source venv/bin/activate
         if [[ "$EXPLICIT" == true ]] || {
           [[ -n "$REPOSITORY" ]] &&
             page=$(curl -fsSL "$URL") &&
             grep -Fq 'data-content_root="./"' <<< "$page" &&
             grep -Fq "<meta name=\"repository\" content=\"${REPOSITORY#*/}\"" <<< "$page"
         }; then
-          clone_args=(--depth 1)
-          if [[ -n "$BRANCH" ]]; then
-            clone_args+=(--branch "$BRANCH")
-          fi
-          git clone "${clone_args[@]}" "https://github.com/$REPOSITORY.git" repo
-          adoc serve --once --builder pdf --directory repo
+          GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 ${BRANCH:+--branch "$BRANCH"} "https://github.com/$REPOSITORY.git" repo
+          (cd repo ; adoc serve --once --verbose --builder pdf ${SPARSE:+--sparse $SPARSE})
         else
           adoc custom-doc --drop-missing-extensions --builder pdf "$URL"
         fi
         pdf="$(find . -path '*/latex/*.pdf' -printf '%T@ %p\n' | sort -rn | head -n 1 | cut -d' ' -f2-)"
         [ -n "$pdf" ] || { echo "::error ::Failed to find built pdf."; exit 1; }
-        echo "pdf=$pdf" >> "$GITHUB_OUTPUT"
+        printf 'pdf=%s/%s\n' "$BUILD_DIR" "${pdf#./}" >> "$GITHUB_OUTPUT"
 
     - uses: actions/upload-artifact@v7
       with:
