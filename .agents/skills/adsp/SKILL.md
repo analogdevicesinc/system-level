@@ -15,18 +15,24 @@ Read the documents with the technical-docs skill. Search them by file name:
     SC59x    adsp-sc596-adsp-sc598                             adsp-sc595-sc596-sc598-hrm       adsp-sc595-sc596-sc598-anomaly
     SC84x    adsp-2184x-adsp-sc84x                             adsp-2184x-adsp-sc84x-hrm        adsp-21844-21846-adsp-sc844-sc846-anomaly
 
-- SHARC+ core and instruction set (SC58x, SC59x): sc58x-2158x-prm.
-- Application notes: ee375v01, ee377v02, ee392v01, ee399v03, ee-400 (SC58x);
-  ee-430, ee432, ee433, ee434, ee-437, ee436v02, ee445v01, ee447v01,
-  ee448v01, ee449v01, ee458v01 (SC592/4); ee-441, ee-443, ee438v01, ee440v01,
-  ee444v01, ee451v01 and the shared ones (SC59x).
+- ADSP-21591/21593 data sheet: adsp-21591-adsp-21593.
+- SHARC+ core and instruction set (SC58x, SC592/4, SC59x): sc58x-2158x-prm.
+  There is no SHARC-FX programming reference for the SC84x; use its HRM and
+  data sheet.
+- Application notes:
+  - SC58x: ee375v01, ee377v02, ee392v01, ee399v03, ee-400.
+  - SC592/4 and SC59x: ee-430, ee432, ee433, ee434, ee-437, ee436v02,
+    ee445v01, ee447v01, ee448v01.
+  - SC592/4 only: ee449v01, ee458v01.
+  - SC59x only: ee-441, ee-443, ee438v01, ee440v01, ee444v01, ee451v01.
 - Boards: ev-sc594-som_manual, ev-sc594-som-schematic, ev-sc598-som_manual,
   ev-sc598-som-schematic, ev-sc846-som-manual, mb_ice1500_emu_ug.
 
 ## Registers and interrupts
 
 - Each HRM chapter ends with "<peripheral> Register List" (addresses, reset
-  values), "Interrupt List" and the register descriptions (bit fields):
+  values), an "Interrupt List" when the peripheral has interrupts, and the
+  register descriptions (bit fields):
   `grep -n '^#.*\(Register\|Interrupt\) List' /tmp/doc.md`. Every HRM also
   ends with a full register list, with the address and reset value of each
   register: `grep -n '^| 0x[0-9A-F]* *| SPI0_CTL ' /tmp/doc.md`.
