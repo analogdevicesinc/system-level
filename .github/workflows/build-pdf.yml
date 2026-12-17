@@ -5,9 +5,19 @@ on:
   workflow_dispatch:
     inputs:
       url:
-        description: Docs root or collection page
+        description: Git repository, pages, or collection page
         required: true
         type: string
+  workflow_call:
+    inputs:
+      url:
+        required: true
+        type: string
+    secrets:
+      APP_CLIENT_ID:
+        required: false
+      APP_PRIVATE_KEY:
+        required: false
 
 jobs:
   build:
@@ -15,6 +25,41 @@ jobs:
     permissions:
       contents: read
     steps:
+    - name: Infer repository
+      id: get-repo
+      env:
+        URL: ${{ inputs.url }}
+      run: |
+        path=${URL%%[?#]*}
+        path=${path%/}
+        branch=
+        if [[ "$path" =~ ^https://github\.com/([A-Za-z0-9-]+)/([A-Za-z0-9._-]+)(/tree/(.+))?$ ]]; then
+          explicit=true
+          branch=${BASH_REMATCH[4]}
+        elif [[ "$path" =~ ^https://([A-Za-z0-9-]+)\.github\.io/([A-Za-z0-9._-]+)(/|$) ]]; then
+          explicit=false
+        else
+          exit 0
+        fi
+        owner=${BASH_REMATCH[1]}
+        name=${BASH_REMATCH[2]}
+        [[ "$explicit" == true ]] && name=${name%.git}
+        [[ -z "$name" || "$name" == . || "$name" == .. ]] && exit 1
+        if [[ -n "$branch" ]]; then
+          git check-ref-format --branch "$branch" >/dev/null
+        fi
+        printf 'owner=%s\nname=%s\nrepository=%s/%s\nexplicit=%s\nbranch=%s\n' "$owner" "$name" "$owner" "$name" "$explicit" "$branch" >> "$GITHUB_OUTPUT"
+
+    - uses: actions/create-github-app-token@v3
+      if: ${{ github.repository_owner == 'adi-innersource' && steps.get-repo.outputs.owner == github.repository_owner }}
+      id: app-token
+      with:
+        client-id: ${{ secrets.APP_CLIENT_ID }}
+        private-key: ${{ secrets.APP_PRIVATE_KEY }}
+        owner: ${{ github.repository_owner }}
+        repositories: ${{ steps.get-repo.outputs.name }}
+        permission-contents: read
+
     - name: Install pip packages
       run: |
         curl -fsSL -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -o requirements.txt \
@@ -29,14 +74,25 @@ jobs:
       id: build
       env:
         URL: ${{ inputs.url }}
+        REPOSITORY: ${{ steps.get-repo.outputs.repository }}
+        EXPLICIT: ${{ steps.get-repo.outputs.explicit }}
+        BRANCH: ${{ steps.get-repo.outputs.branch }}
+        GIT_CONFIG_COUNT: "1"
+        GIT_CONFIG_KEY_0: "url.https://x-access-token:${{ steps.app-token.outputs.token || github.token }}@github.com/.insteadOf"
+        GIT_CONFIG_VALUE_0: "https://github.com/"
       run: |
         source ../venv/bin/activate
-        dirname=$(basename "${URL%%[?#]*}" | sed 's/^index\.html$//')
-        [ -n "$dirname" ] || dirname=$(basename "$(dirname "${URL%%[?#]*}")")
-        page=$(curl -fsSL "$URL" || :)
-        if grep -q 'data-content_root="./"' <<< "$page" &&
-           grep -q "<meta name=\"repository\" content=\"$dirname\"" <<< "$page"; then
-          git clone --depth 1 "https://github.com/analogdevicesinc/$dirname.git" repo
+        if [[ "$EXPLICIT" == true ]] || {
+          [[ -n "$REPOSITORY" ]] &&
+            page=$(curl -fsSL "$URL") &&
+            grep -Fq 'data-content_root="./"' <<< "$page" &&
+            grep -Fq "<meta name=\"repository\" content=\"${REPOSITORY#*/}\"" <<< "$page"
+        }; then
+          clone_args=(--depth 1)
+          if [[ -n "$BRANCH" ]]; then
+            clone_args+=(--branch "$BRANCH")
+          fi
+          git clone "${clone_args[@]}" "https://github.com/$REPOSITORY.git" repo
           adoc serve --once --builder pdf --directory repo
         else
           adoc custom-doc --drop-missing-extensions --builder pdf "$URL"
