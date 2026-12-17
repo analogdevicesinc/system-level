@@ -30,14 +30,17 @@ Fetch a document once, then work on it locally:
 
     curl -s "$RAW/<path>" -o /tmp/doc.md
     grep -n '^#' /tmp/doc.md | head -200                 # outline
-    grep -n -i -C2 'SYSREF|LMFC' /tmp/doc.md | head -150  # find
+    grep -n -i -E -C2 'SYSREF|LMFC' /tmp/doc.md | head -150  # find
     sed -n '120,260p' /tmp/doc.md                        # read lines
 
 Read in chunks of at most ~12000 characters.
 
-With a clone of the branch, the same works offline:
+A clone of the branch lists the documents without index.json. It fetches
+a document the first time it is read, so the whole branch (about 900 MB) is
+not downloaded:
 
-    git clone --depth 1 -b docling https://github.com/analogdevicesinc/doctools "$docling_dir"
+    git clone --depth 1 --filter=blob:none --no-checkout -b docling \
+      https://github.com/analogdevicesinc/doctools "$docling_dir"
     git -C "$docling_dir" ls-tree -r --name-only @ | grep -i sc84
     git -C "$docling_dir" --no-pager show @:<path> > /tmp/doc.md
 
