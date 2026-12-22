@@ -571,9 +571,9 @@ automation applications. The `adi_iio <https://github.com/analogdevicesinc/adi_r
 ROS2 package provides a bridge between IIO devices and the ROS2 ecosystem,
 exposing device attributes as ROS2 topics and services.
 
-In this section, we will run a servo motor control demo that uses the
-ADALM-LSMSPG to generate position commands and read feedback, demonstrating
-how IIO devices can be integrated into a ROS2-based control system.
+In this section, we will take the brains out of a basic RC servo and replace
+them with a PID controller built from ROS2 nodes, using the ADALM-LSMSPG to
+drive the motor and read back the position.
 
 :ref:`Continue to ROS2 Integration Tutorial <datax-ros2-integration>`
 
