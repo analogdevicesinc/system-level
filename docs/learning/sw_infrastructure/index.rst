@@ -21,17 +21,17 @@ Introduction
 
 Analog Devices manufactures a dizzying array of products from simple, 2-terminal shunt voltage references to some of the most complicated communication and instrumentation devices in existence. ADCs, DACs, and sensors comprise a large subset of this space, and devices from the slow, jellybean LM75 temperature sensor to the Apollo MXfE share many of the same frameworks, programming interfaces, design and development tools.
 
-This tutorial will use a part “somewhere in the middle” in terms of complexity, the AD4080 40 Msps Oversampling SAR ADC, as a launchpad for learning about the powerful tools available for supporting such a broad range of devices. This part’s versatility is ideal for illustrating several key software and hardware concepts:
+This tutorial will use a part “somewhere in the middle” in terms of complexity, the AD4080 40 MSPS Oversampling SAR ADC, as a launchpad for learning about the powerful tools available for supporting such a broad range of devices. This part’s versatility is ideal for illustrating several key software and hardware concepts:
 
 - Microcontroller / FPGA decision factors
 - Linux / no-OS / Zephyr support
 - Language support
-- Hardware and Software Enablement,  System Prototyping
+- Hardware and Software Enablement, System Prototyping
 - Signal chain architecture
 
 This tutorial will cover each of these in summary, accompanied by hands-on exercises with hardware. We’ll test drive key software utilities, run example programs, take some basic performance measurements, and prototype a simple seismic application example for strategic and key (S&K) customer Fred in the Shed Instruments. Finally, we’ll show how concepts can be applied to other data converter products – PLLs, DDS, IMUs, and more.
 
-The tutorial can be most easily run on a Raspberry Pi 5, but we’ll leave you with instructions on how to install everything on your ADI laptop, your co-worker’s Mac, and your other co-worker’s Linux box. You will walk away knowing how to bring up this portable, economical setup in customer lobbies, labs, and conference rooms. It also serves as a testing ground for elements that can be used in a future mixed-mode signal chain tutorial.
+The tutorial can be most easily run on a Raspberry Pi 5, but we’ll leave you with instructions on how to install everything on your ADI laptop, your co-worker’s Mac, and your other co-worker’s Linux box (see :ref:`sw_setup`). You will walk away knowing how to bring up this portable, economical setup in customer lobbies, labs, and conference rooms. It also serves as a testing ground for elements that can be used in a future mixed-mode signal chain tutorial.
 
 You may recognize some of the material; this tutorial builds upon two previous ones:
 
@@ -63,18 +63,31 @@ This tutorial is also designed to be presented as a live, hands-on workshop; a s
 Materials
 ---------
 
-- Raspberry Pi 5 + power supply + SD card
-- :ref:`ADALM-MMSC <adalm-mmsc>` board (contains the AD4080 and a pre-programmed MAX32666FTHR microcontroller running the IIO server)
-- :ref:`ADALM2000 <m2k>` board (Multi-function USB instrument)
-- Two micro-USB cables (one for the ADALM2000, one for the ADALM-MMSC)
-- Jumper wires: the ADALM2000's two GND wires and its W1 and W2 wires connect to header P17 on the ADALM-MMSC (supplied with the ADALM2000)
+- **Raspberry Pi 5**
+- :ref:`ADALM-MMSC <adalm-mmsc>` **board**: contains the AD4080 and a pre-programmed MAX32666FTHR microcontroller running the IIO server
+- :ref:`ADALM2000 <m2k>` **board**: multi-function USB instrument
+- Raspberry Pi 5 - **5V power supply**
+- **SD card**
+- **Micro-HDMI to HDMI cable**: to connect the Raspberry Pi 5 to a display
+- **Two micro-USB cables**: one for the ADALM2000, one for the ADALM-MMSC
+- **Four jumper wires**: supplied with the ADALM2000
 
 Hardware setup
 ~~~~~~~~~~~~~~
 
-The ADALM-MMSC is powered and read over its USB connection, so no firmware programming or additional power supply is needed; the board ships with the IIO server firmware already loaded. (Firmware upgrade instructions are in the :ref:`ADALM-MMSC documentation <adalm-mmsc>`.)
+The ADALM-MMSC is powered over its USB connection, so no additional power supply is needed. It ships pre-programmed with the IIO server firmware, so no firmware programming is needed for this workshop. Firmware upgrade instructions are in the :ref:`ADALM-MMSC documentation <adalm-mmsc>`.
 
-The complete setup is shown in :numref:`fig-hw_setup`. Connect the ADALM2000 and the ADALM-MMSC to two of the Raspberry Pi 5's USB ports using the micro-USB cables, and connect a display to the Raspberry Pi's micro-HDMI port. Connect the ADALM2000 to the ADALM-MMSC with the jumper wires as described below, and power up the Raspberry Pi last, using its USB-C 5 V power supply.
+.. note::
+
+   The AD4080 is controlled by a MAX32666FTHR microcontroller running a no-OS IIO server. The Raspberry Pi talks to it over a serial connection on the same USB cable. The board shows up as a serial port (``/dev/ttyACM0``), which is why its IIO URI uses the ``serial:`` backend rather than ``usb:``.
+
+The complete setup is shown in :numref:`fig-hw_setup`. To set it up:
+
+- Insert the SD card with ADI Kuiper Linux (or your preferred OS) into the Raspberry Pi 5. See :ref:`sw_setup` for how to write the image onto the SD card.
+- Connect the ADALM2000 and the ADALM-MMSC to two of the Raspberry Pi 5's USB ports using the micro-USB cables.
+- Connect a display to the Raspberry Pi's micro-HDMI port using the micro-HDMI to HDMI cable.
+- Connect the ADALM2000 to the ADALM-MMSC with the jumper wires, as described below.
+- Power up the Raspberry Pi last, using its 5V power supply.
 
 .. _fig-hw_setup:
 
@@ -84,12 +97,23 @@ The complete setup is shown in :numref:`fig-hw_setup`. Connect the ADALM2000 and
 
    Complete hardware setup: Raspberry Pi 5, ADALM-MMSC and ADALM2000.
 
-The ADALM2000 is the signal source for the ADALM-MMSC. The jumper wire connections between the two, marked in red in :numref:`fig-hw_setup`, are shown in close-up in :numref:`fig-m2k_mmsc`:
+The ADALM2000 is the signal source for the ADALM-MMSC. The jumper wire connections between the two, marked in red in :numref:`fig-hw_setup`, are shown in close-up in :numref:`fig-m2k_mmsc`.
 
-- Connect the ADALM2000's two black GND wires to the lower two posts of P17 (pins 3 and 4)
-- Connect the solid yellow W1 wire to P17 pin 1
-- Connect the striped yellow W2 wire to P17 pin 2
-- Set jumper P10 to the lower position (DIR) and P12 to the upper position (DIR). This bypasses the Sallen-Key filter and applies the inputs directly to the fully differential amplifier.
+Connect the four ADALM2000 wires to header P17 on the ADALM-MMSC:
+
+.. list-table::
+   :header-rows: 1
+
+   * - ADALM2000 wire
+     - ADALM-MMSC header P17
+   * - W1 (solid yellow)
+     - Pin 1
+   * - W2 (striped yellow)
+     - Pin 2
+   * - GND (both black wires)
+     - Pins 3 and 4 (the lower two posts)
+
+Then set jumper P10 to the lower position (DIR) and P12 to the upper position (DIR). This bypasses the Sallen-Key filter and applies the inputs directly to the fully differential amplifier.
 
 .. _fig-m2k_mmsc:
 
@@ -103,17 +127,23 @@ The ADALM2000 is the signal source for the ADALM-MMSC. The jumper wire connectio
 
    None of the exercises need the AD4080 inputs to be probed. If you want to probe them anyway, for debugging or other purposes, connect the ADALM2000's 1+ and 1- scope inputs to the ADALM-MMSC. On boards from the first production build, the usual P7 pins are too short for the ADALM2000 fly wires. Use P29 and P30 instead: P29 is ADC_IN_N and goes to 1-, and P30 is ADC_IN_P and goes to 1+. See the errata in the :ref:`ADALM-MMSC documentation <adalm-mmsc>`.
 
+.. _sw_setup:
+
 Software Setup
 ~~~~~~~~~~~~~~
+
 .. important::
 
-   The setup installs several software packages, it is recommended to use a dedicated SD card for this exercise to avoid conflicts or overwriting anything important.
+   The setup installs several software packages. It is recommended to use a dedicated SD card for this exercise, to avoid conflicts or overwriting anything important.
 
-Write the ADI Kuiper Linux image onto the SD card. Directions and the image download are available at:
+Write the ADI Kuiper Linux image onto the SD card before booting up the Raspberry Pi:
 
-`Analog Devices Kuiper Linux <https://wiki.analog.com/resources/tools-software/linux-software/kuiper-linux>`_
+- Download the image from the :external+kuiper:doc:`Kuiper releases page <releases>`.
+- Write it onto the SD card following :external+kuiper:ref:`Writing the Image to an SD Card <use-kuiper-image-writing>`.
 
-This tutorial is tested with Kuiper Linux 2 (full image). It already includes libiio 0.26 (``iio_info``, ``libiio-dev``, Python bindings), libm2k 0.9.0 (including the Python bindings), pyadi-iio, and Scopy 2.0, so these do not need to be installed separately. The pre-installed pyadi-iio is the one used in this workshop and should be left as is. Outside of this workshop, released versions of pyadi-iio are installed or updated with ``pip install pyadi-iio``.
+For more details, see the :external+kuiper:doc:`ADI Kuiper Linux documentation <index>`.
+
+This tutorial is tested with Kuiper Linux 2 (:external+kuiper:ref:`Full Edition <releases-full-image>`).
 
 Boot up the Raspberry Pi and connect to the internet. Then set up the software for this workshop by running each of the steps below yourself, which is the best way to understand what is installed and why.
 
@@ -136,8 +166,10 @@ Kuiper Linux 2 already ships the ADI libraries (libiio, libm2k, pyadi-iio, numpy
 
 When ``sudo`` asks for a password, enter ``analog``: it is the default password of the ``analog`` user on Kuiper Linux.
 
-- ``apt-get update`` downloads a fresh list of available packages and versions. Without it, apt may fetch outdated versions or report that a package can't be found.
-- ``-y`` answers "yes" to the confirmation prompt.
+.. tip::
+
+   - ``apt-get update`` downloads a fresh list of available packages and versions. Without it, apt may fetch outdated versions or report that a package can't be found.
+   - ``-y`` answers "yes" to the confirmation prompt.
 
 The other packages the workshop needs are already pre-installed on Kuiper Linux 2.
 
@@ -183,7 +215,9 @@ The browser saves ``adalm-mmsc.zip`` in the ``Downloads`` folder. Unzip it and m
    mv ~/Desktop/datax-workshops/adalm-mmsc ~/Desktop/datax-workshops/tools-for-pw
    cd ~/Desktop/datax-workshops/tools-for-pw
 
-- You can also unzip the file from the file manager (right-click, *Extract Here*) and rename the folder.
+.. tip::
+
+   You can also unzip the file from the file manager (right-click, *Extract Here*) and rename the folder.
 
 The C exercise (Exercise 4) has two files, ``hello_iio.c`` and ``CMakeLists.txt``. Create ``hello_iio.c`` directly in the workshop directory:
 
@@ -207,7 +241,7 @@ Paste in the following code, then save and exit (Ctrl+O, Enter, Ctrl+X):
        struct iio_device *dev;
        struct iio_channel *chn;
        char value[20];
-       double temp_f; 
+       double temp_f;
        double temp_c;
 
        ctx = iio_create_context_from_uri(URI);
@@ -268,8 +302,10 @@ Create the environment:
 
    python3 -m venv --system-site-packages .venv
 
-- ``python3 -m venv .venv`` creates a private Python environment in the ``.venv`` folder.
-- ``--system-site-packages`` lets that environment also see packages installed system-wide. The Kuiper packages (iio, libm2k, adi, numpy) live in the system Python. Without this flag the venv couldn't import them, and we'd have to reinstall them.
+.. tip::
+
+   - ``python3 -m venv .venv`` creates a private Python environment in the ``.venv`` folder.
+   - ``--system-site-packages`` lets that environment also see packages installed system-wide. The Kuiper packages (iio, libm2k, adi, numpy) live in the system Python. Without this flag the venv couldn't import them, and we'd have to reinstall them.
 
 Install the extra libraries:
 
@@ -277,9 +313,11 @@ Install the extra libraries:
 
    .venv/bin/python3 -m pip install matplotlib obspy
 
-- ``.venv/bin/python3 -m pip`` makes sure the packages go into the venv and not the system Python.
-- ``matplotlib`` is used for plotting.
-- ``obspy`` is used by the seismograph exercise.
+.. tip::
+
+   - ``.venv/bin/python3 -m pip`` makes sure the packages go into the venv and not the system Python.
+   - ``matplotlib`` is used for plotting.
+   - ``obspy`` is used by the seismograph exercise.
 
 Step 4: Build and install genalyzer
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -292,9 +330,11 @@ Download the source:
 
    git clone --branch v0.1.7 --depth 1 https://github.com/analogdevicesinc/genalyzer /tmp/genalyzer
 
-- ``--branch v0.1.7`` picks the version the workshop was tested with.
-- ``--depth 1`` downloads only that snapshot, not the whole history, which is faster.
-- ``/tmp/genalyzer`` is a temporary location. We delete it at the end.
+.. tip::
+
+   - ``--branch v0.1.7`` picks the version the workshop was tested with.
+   - ``--depth 1`` downloads only that snapshot, not the whole history, which is faster.
+   - ``/tmp/genalyzer`` is a temporary location. We delete it at the end.
 
 Configure the build:
 
@@ -303,9 +343,11 @@ Configure the build:
    mkdir /tmp/genalyzer/build && cd /tmp/genalyzer/build
    cmake -DCMAKE_BUILD_TYPE=Release ..
 
-- Building in a separate build folder keeps the source tree clean.
-- ``cmake`` checks that the compiler and FFTW are available and generates the Makefiles.
-- ``-DCMAKE_BUILD_TYPE=Release`` builds the optimized version.
+.. tip::
+
+   - Building in a separate build folder keeps the source tree clean.
+   - ``cmake`` checks that the compiler and FFTW are available and generates the Makefiles.
+   - ``-DCMAKE_BUILD_TYPE=Release`` builds the optimized version.
 
 Compile:
 
@@ -313,8 +355,10 @@ Compile:
 
    make -j$(nproc)
 
-- ``make`` compiles the library.
-- ``-j$(nproc)`` uses all CPU cores. On a Pi this takes a few minutes.
+.. tip::
+
+   - ``make`` compiles the library.
+   - ``-j$(nproc)`` uses all CPU cores. On a Pi this takes a few minutes.
 
 Install the library system-wide:
 
@@ -323,8 +367,10 @@ Install the library system-wide:
    sudo make install
    sudo ldconfig
 
-- ``sudo make install`` copies the compiled library and headers into system folders such as ``/usr/local/lib``, which needs root.
-- ``ldconfig`` refreshes the system's list of shared libraries, so programs, including the C exercise, can find the new one.
+.. tip::
+
+   - ``sudo make install`` copies the compiled library and headers into system folders such as ``/usr/local/lib``, which needs root.
+   - ``ldconfig`` refreshes the system's list of shared libraries, so programs, including the C exercise, can find the new one.
 
 Install the Python bindings into the venv:
 
@@ -352,8 +398,10 @@ Thonny is the editor for the Python exercises (Exercise 3). We install it inside
 
    ~/Desktop/datax-workshops/tools-for-pw/.venv/bin/python3 -m pip install thonny
 
-- ``.venv/bin/python3 -m pip`` installs Thonny into the venv, not into the system Python, so no ``sudo`` is needed.
-- The venv can still see the system-wide packages (``tkinter``, which Thonny needs, comes from ``python3-tk`` in Step 1).
+.. tip::
+
+   - ``.venv/bin/python3 -m pip`` installs Thonny into the venv, not into the system Python, so no ``sudo`` is needed.
+   - The venv can still see the system-wide packages (``tkinter``, which Thonny needs, comes from ``python3-tk`` in Step 1).
 
 Thonny now lives at ``~/Desktop/datax-workshops/tools-for-pw/.venv/bin/thonny``. So that you can start it by just typing ``thonny``, add an alias to your shell configuration:
 
@@ -362,9 +410,15 @@ Thonny now lives at ``~/Desktop/datax-workshops/tools-for-pw/.venv/bin/thonny``.
    echo "alias thonny='$HOME/Desktop/datax-workshops/tools-for-pw/.venv/bin/thonny'" >> ~/.bashrc
    source ~/.bashrc
 
-- ``alias thonny=...`` makes the command ``thonny`` run the venv's copy of Thonny.
-- ``>> ~/.bashrc`` appends the alias to the file that every new terminal reads, so you only do this once.
-- ``source ~/.bashrc`` makes the alias available in the terminal you are using now.
+.. tip::
+
+   - ``alias thonny=...`` makes the command ``thonny`` run the venv's copy of Thonny.
+   - ``>> ~/.bashrc`` appends the alias to the file that every new terminal reads, so you only do this once.
+   - ``source ~/.bashrc`` makes the alias available in the terminal you are using now.
+
+.. warning::
+
+   Always start Thonny from the terminal with the ``thonny`` command. Kuiper also has a system Thonny in the desktop menu, but that one runs on the system Python, which doesn't have genalyzer and obspy installed. If you open it, the exercises fail with import errors.
 
 .. _sw_setup_vscode:
 
@@ -380,33 +434,37 @@ Download the ARM64 ``.deb`` package from https://code.visualstudio.com/download 
    cd ~/Downloads
    sudo apt install ./code_*_arm64.deb
 
-- ``cd ~/Downloads`` moves to the folder where the browser saved the package.
-- ``./code_*_arm64.deb`` tells apt to install the downloaded file instead of looking for the package in its online list.
+.. tip::
+
+   - ``cd ~/Downloads`` moves to the folder where the browser saved the package.
+   - ``./code_*_arm64.deb`` tells apt to install the downloaded file instead of looking for the package in its online list.
 
 The setup is complete. Continue with the exercises.
 
 Exercise 1: Command line
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-Multiple examples require running Linux commands. For those, open the terminal using ``Ctrl + Alt + T`` key combination.
+.. tip::
+
+   Multiple examples require running Linux commands. For those, open the terminal using ``Ctrl + Alt + T`` key combination.
 
 IIO Info
 --------
-Communication with the various data converter sources and sinks is done through the Industrial I/O (IIO) framework. This framework is used for communicating with devices that are in some sense an ADC or DAC, and is the backbone of many of the tools we will use in this workshop. An important concept in IIO is the "Context". An IIO context usually refers to a computing device or a device driver that is capable of interfacing with IIO devices. The context is the starting point for all IIO operations, and is used to manage devices, channels, and buffers. The context can be local (on the same device), or remote (on a different device). The IIO context is created by the IIO backend, which is responsible for interfacing with the hardware.
+Communication with the various data converter sources and sinks is done through the **Industrial I/O (IIO)** framework. This framework is used for communicating with devices that are in some sense an ADC or DAC, and is the backbone of many of the tools we will use in this workshop.
 
-There are three IIO contexts in our setup:
-- The Raspberry Pi itself, whose backend is local. It has two IIO devices: an internal temperature sensor and a supply voltage monitor
-- The ADALM-MMSC, whose backend is serial (served by its MAX32666FTHR microcontroller). It has one IIO device: the AD4080
-- The ADALM2000, whose backend is either USB or network. It has several IIO devices: the XADC housekeeping ADCs on the FPGA, the AD9963 ADC/DAC, and custom peripherals (triggering, waveform generation, DMAs) in the FPGA.
+Two concepts are important in IIO:
+
+- **Context**: a computing device or a device driver that is capable of interfacing with IIO devices. The context is the starting point for all IIO operations, and is used to manage devices, channels, and buffers. It can be local (on the same device) or remote (on a different device).
+- **Backend**: creates the IIO context and is responsible for interfacing with the hardware.
 
 Let's use the ``iio_info`` utility to display information about...
 
-...the ``local:`` context (raspberry pi cpu_thermal):
+...the ``local:`` context (Raspberry Pi cpu_thermal):
 
     ::
-        
+
         iio_info
-    
+
     Expected output: ::
 
         iio_info version: 0.26 (git tag:a0eca0d2)
@@ -437,7 +495,7 @@ Let's use the ``iio_info`` utility to display information about...
 ...Next, the ``usb:`` context (ADALM2000):
 
     ::
-        
+
         iio_info -u usb:
 
     Expected output: ::
@@ -466,14 +524,20 @@ Let's use the ``iio_info`` utility to display information about...
 ...the ``serial:/dev/ttyACM0,230400,8n1`` context (ADALM-MMSC):
 
     ::
-        
+
         iio_info -u serial:/dev/ttyACM0,230400,8n1
+
+These are the three IIO contexts in our setup:
+
+- **Raspberry Pi**: its backend is ``local:``. It has two IIO devices: an internal temperature sensor and a supply voltage monitor.
+- **ADALM-MMSC**: its backend is ``serial:``, served by its MAX32666FTHR microcontroller. It has one IIO device: the AD4080.
+- **ADALM2000**: its backend is either ``usb:`` or network (``ip:``). It has several IIO devices: the XADC housekeeping ADCs on the FPGA, the AD9963 ADC/DAC, and custom peripherals (triggering, waveform generation, DMAs) in the FPGA.
 
 The iio_info utility is handy for debugging setups, making sure contexts are available, and checking that devices are recognized. There are other command line utilities for reading and writing individual attributes, reading and writing data to DMA buffers, but they're not very convenient for interactive use.
 
 Exercise 2: Scopy (2.0!)
 ~~~~~~~~~~~~~~~~~~~~~~~~
-Scopy is a GUI application that provides the test instrument interfaces to the ADALM2000, as well as custom instruments for other hardware, such as the `AD-SWIOT1L-SL <https://www.analog.com/AD-SWIOT1L-SL>`__ Software-configurable Analog and Digital I/O with 10BASE-T1L. When  no board-specific control panel is available, a debug interface provides access to all IIO attributes for a given context, generic time and frequency domain plots, and DAC data managers. We will use Scopy to control and capture data from the ADALM-MMSC.
+Scopy is a GUI application that provides the test instrument interfaces to the ADALM2000, as well as custom instruments for other hardware, such as the `AD-SWIOT1L-SL <https://www.analog.com/AD-SWIOT1L-SL>`__ Software-configurable Analog and Digital I/O with 10BASE-T1L. When no board-specific control panel is available, a debug interface provides access to all IIO attributes for a given context, generic time and frequency domain plots, and DAC data managers. We will use Scopy to control and capture data from the ADALM-MMSC.
 
 Open a terminal and run:
 
@@ -526,16 +590,16 @@ Click Run. Then open the ADC - Time instrument of the ADALM-MMSC, set the buffer
 
 The ADALM-MMSC samples at 40 MSPS, so the 4096 samples span 102.4 µs. In that time you should see about 51 cycles of the 500 kHz sine riding on about 5 periods of the 50 kHz ramp.
 
-**Extra Credit:**
+.. admonition:: Extra Credit
 
-Observe the SINC5+Comp filter's step response. Set the ``filter_type`` attribute to **sinc5+pf1** in the Debugger. In the Signal Generator, set Channel 2 to a Square wave with amplitude 1 Vpp, frequency 1 kHz, 50 % duty cycle and offset 0, and disable Channel 1, so that only the square wave reaches the ADC. Zoom in on a rising edge in ADC - Time. The step response should look like :numref:`fig-sinc5_step`.
+   Observe the SINC5+Comp filter's step response. Set the ``filter_type`` attribute to **sinc5+pf1** in the Debugger. In the Signal Generator, set Channel 2 to a Square wave with amplitude 1 Vpp, frequency 1 kHz, 50 % duty cycle and offset 0, and disable Channel 1, so that only the square wave reaches the ADC. Zoom in on a rising edge in ADC - Time. The step response should look like :numref:`fig-sinc5_step`.
 
-.. _fig-sinc5_step:
-.. figure:: sinc5.png
-   :width: 50 em
-   :align: center
+   .. _fig-sinc5_step:
+   .. figure:: sinc5.png
+      :width: 50 em
+      :align: center
 
-   SINC5+Comp Step Response
+      SINC5+Comp Step Response
 
 Exercise 3: Python and the Thonny IDE
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -550,11 +614,11 @@ Wait for the Thonny window to open. To open each exercise, use *Load* in Thonny'
 
 
 Simple sine wave from the ADALM2000 to the AD4080
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-------------------------------------------------
 
-This is the "hello world" of the ADALM-MMSC: connect to it, capture some samples, and look at them. Start generating a sine wave using Scopy. In Thonny, load
-**~/Desktop/datax-workshops/tools-for-pw/hello_ad4080.py**
-and click Run:
+This is the "hello world" of the ADALM-MMSC: connect to it, capture some samples, and look at them. Start generating a sine wave using Scopy.
+
+In Thonny, load ``~/Desktop/datax-workshops/tools-for-pw/hello_ad4080.py`` and click Run:
 
 .. image:: hello_ad4080.png
 
@@ -567,12 +631,11 @@ This exercise shows how little code it takes to get data out of the ADALM-MMSC. 
    The scripts connect to the AD4080 at ``serial:/dev/ttyACM0,230400,8n1`` by default. If the Pi assigned a different serial device number to the ADALM-MMSC, use ``iio_info -s`` to see which contexts are available.
 
 Performance metrics with Genalyzer
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------------------------------
 
-In the previous exercise the signal came from Scopy, and the result was judged by eye. Here the script generates a known test signal and measures how the ADALM-MMSC reproduces it. Stop the ADALM2000 waveform generator and close Scopy, because this demo will generate
-a signal programmatically. In Thonny, load
-**~/Desktop/datax-workshops/tools-for-pw/m2k_source_ad4080_sink.py**
-and Run:
+In the previous exercise the signal came from Scopy, and the result was judged by eye. Here the script generates a known test signal and measures how the ADALM-MMSC reproduces it. Stop the ADALM2000 waveform generator and close Scopy, because this demo will generate a signal programmatically.
+
+In Thonny, load ``~/Desktop/datax-workshops/tools-for-pw/m2k_source_ad4080_sink.py`` and Run:
 
 .. image:: m2k_source_ad4080_sink.png
 
@@ -581,12 +644,11 @@ The script uses `Genalyzer <https://github.com/analogdevicesinc/genalyzer>`_ to 
 This exercise shows that the ADALM-MMSC can be used as a measurement instrument, not just a data source: because the input is known, you can compare what you transmitted with what the ADC reports. It also shows one program working with two IIO contexts at the same time, the ADALM2000 over USB and the ADALM-MMSC over its serial connection.
 
 Sinc1 frequency response
-~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------
 
 The ADALM-MMSC does not have to deliver all 40 MSPS. Its AD4080 includes a digital filter that decimates the data to a lower rate, and the simplest option is the sinc1 filter. It is cheap and fast, but not a brick-wall filter: signals above the new, lower Nyquist frequency are only attenuated, and what remains folds back (aliases) into the band you are looking at.
 
-In Thonny, load and run
-**~/Desktop/datax-workshops/tools-for-pw/sinc_folding_interactive.py**:
+In Thonny, load and run ``~/Desktop/datax-workshops/tools-for-pw/sinc_folding_interactive.py``:
 
 .. image:: sinc_folding_interactive.png
    :width: 25 em
@@ -596,11 +658,11 @@ The ADALM2000 transmits a band of noise, and the ADALM-MMSC captures it with its
 This exercise shows that the filter type and output data rate are runtime settings of the ADALM-MMSC (the ``filter_type`` and ``oversampling_ratio`` attributes), and that the measured behavior of the hardware matches the theory. It also shows the trade-off between data rate and aliasing that you will face when choosing a filter for your own application.
 
 ObsPy
-~~~~~
+-----
 
 A seismic signal is slow, only a few hertz, while the AD4080 samples at 40 MSPS, so the ADALM-MMSC's digital filter does the work of bringing the data rate down to something suitable.
 
-In Thonny, load and run **~/Desktop/datax-workshops/tools-for-pw/seismograph.py**:
+In Thonny, load and run ``~/Desktop/datax-workshops/tools-for-pw/seismograph.py``:
 
 .. image:: seismograph.png
    :width: 25 em
@@ -629,7 +691,7 @@ To read the source code, open a terminal, go to the workshop directory and open 
     cd ~/Desktop/datax-workshops/tools-for-pw
     code hello_iio.c
 
-Run using the command: ::
+Compile using the command: ::
 
     gcc hello_iio.c -o hello_iio -liio
 
@@ -652,12 +714,12 @@ Expected output: ::
 Appendix A: IIOD and context forwarding
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-IIOD (IIO Daemon) is a program that creates libiio network contexts (``ip:...``) that are bound to any kind of context (could be ``local:``, ``usb:``, ``serial:``, etc.), acting like a middleman between the two, forwarding commands and data both ways. It is a great tool in managing connectivity in projects with multiple iio devices, which may potentially be connected to multiple hosts, allowing seamless communication between all of them.
+IIOD (IIO Daemon) is a program that creates libiio network contexts (``ip:...``) that are bound to any kind of context (could be ``local:``, ``usb:``, ``serial:``, etc.), acting like a middleman between the two, forwarding commands and data both ways. It is a great tool in managing connectivity in projects with multiple IIO devices, which may potentially be connected to multiple hosts, allowing seamless communication between all of them.
 
 Some **example use cases**:
 
-- Exposing an iio context only visible to a Raspberry Pi's (such as the AD4080 serial context) to other computers on the network
-- Connecting to multiple iio contexts through a single internet connection, using different ports for each device (four Phasers example in the slide deck)
+- Exposing an IIO context only visible to a Raspberry Pi (such as the AD4080 serial context) to other computers on the network
+- Connecting to multiple IIO contexts through a single internet connection, using different ports for each device (four Phasers example in the slide deck)
 - Backend compatibility: some libiio builds (such as the one bundled in MATLAB Toolboxes) don't support the serial backend. IIOD can forward the serial context to a port on the local (or loopback) network, allowing the MATLAB Toolbox to connect to that and access the device
 
 IIOD runs on the computer that has access to the context you want to forward. In the case of this workshop, that is the Raspberry Pi to which the ADALM2000 and AD4080 are connected. To check which backends your build of libiio (which IIOD is part of) supports, run ``iio_info -V``: ::
@@ -670,16 +732,16 @@ To forward a context, first identify its URI:
 - For the ADALM2000, use ``usb:`` or ``ip:192.168.2.1``
 - For the AD4080, use ``serial:/dev/ttyACM0,230400,8n1`` (or ACM1, depending on the order in which the Pi assigns serial device numbers)
 
-Then choose a port on which iiod will listen. Kuiper linux already has an instance of iiod running on the default port (30431) forwarding the ``local:`` context. 
+Then choose a port on which IIOD will listen. Kuiper Linux already has an instance of IIOD running on the default port (30431) forwarding the ``local:`` context.
 
 Examples:
 
 To forward the ADALM2000 connection to port 50905, run: ::
-    
+
     iiod -u ip:192.168.2.1 -p 50905
 
 To forward the AD4080 connection to port 50907, run: ::
-    
+
     iiod -u serial:/dev/ttyACM0,230400,8n1 -p 50907
 
 .. note::
@@ -689,7 +751,7 @@ You can now use the context from any libiio application (e.g. the workshop
 scripts, Scopy, iio-oscilloscope, iio_info, etc.).
 
 For example, ``iio_info`` can now display the AD4080 context by connecting to the IIOD port (even from another computer on the network), instead of directly to the board: ::
-    
+
     iio_info -u ip:analog.local:50907
 
 .. note::
